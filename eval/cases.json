@@ -1,0 +1,1394 @@
+{
+ "clips_dir": "~/Downloads",
+ "note": "Ground truth by eye from contact sheets (22 Dec 2026). expect = [from, to] seconds for the first alert, or null for no alert. Zones in fractions of the frame. grounds: per-clip ground setups (what an admin would enter on the Ground page): people found in the clip, a far shoreline as horizon, or a container truck as a 4.0 m height.",
+ "cases": [
+  {
+   "name": "Dock worker walks into yard zone",
+   "usecase": "FE-OP-01",
+   "clip": "Restricted-Area-Dock_Worker.mp4",
+   "zones": [
+    {
+     "name": "Yard east",
+     "polygon": [
+      [
+       0.65,
+       0.55
+      ],
+      [
+       0.99,
+       0.55
+      ],
+      [
+       0.99,
+       0.99
+      ],
+      [
+       0.65,
+       0.99
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    7.3,
+    10.0
+   ]
+  },
+  {
+   "name": "Dock worker never reaches far zone",
+   "usecase": "FE-OP-01",
+   "clip": "Restricted-Area-Dock_Worker.mp4",
+   "zones": [
+    {
+     "name": "Far",
+     "polygon": [
+      [
+       0.25,
+       0.42
+      ],
+      [
+       0.6,
+       0.42
+      ],
+      [
+       0.6,
+       0.55
+      ],
+      [
+       0.25,
+       0.55
+      ]
+     ]
+    }
+   ],
+   "expect": null
+  },
+  {
+   "name": "Five workers walk into front zone at dusk",
+   "usecase": "FE-OP-01",
+   "clip": "Dusk-Five-workers.mp4",
+   "zones": [
+    {
+     "name": "Front",
+     "polygon": [
+      [
+       0,
+       0.85
+      ],
+      [
+       1,
+       0.85
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    5.0,
+    10.0
+   ]
+  },
+  {
+   "name": "Truck enters road zone at night (vehicles)",
+   "usecase": "FE-OP-01",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "settings": {
+    "classes": [
+     "vehicle"
+    ]
+   },
+   "zones": [
+    {
+     "name": "Road west",
+     "polygon": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    4.6,
+    7.6
+   ]
+  },
+  {
+   "name": "Empty yard, day",
+   "usecase": "FE-OP-01",
+   "clip": "Day-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, night",
+   "usecase": "FE-OP-01",
+   "clip": "Night-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, fog",
+   "usecase": "FE-OP-01",
+   "clip": "Fog-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, dusk",
+   "usecase": "FE-OP-01",
+   "clip": "Dusk-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, rain at night",
+   "usecase": "FE-OP-01",
+   "clip": "RainNight-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, sunrise",
+   "usecase": "FE-OP-01",
+   "clip": "Sunrise-NoPeople.mp4",
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Reach stacker passes workers on walkway",
+   "usecase": "FE-OP-09",
+   "clip": "Vehicle person proximity.mp4",
+   "expect": [
+    3.0,
+    8.0
+   ]
+  },
+  {
+   "name": "Forklifts near workers",
+   "usecase": "FE-OP-09",
+   "clip": "Near miss.mp4",
+   "expect": [
+    0.0,
+    8.0
+   ],
+   "why": "forklift with crate already moving at the worker from the first second"
+  },
+  {
+   "name": "Forklift and utility truck among workers",
+   "usecase": "FE-OP-09",
+   "clip": "Dock area.mp4",
+   "expect": [
+    2.5,
+    20.0
+   ]
+  },
+  {
+   "name": "Worker, no vehicles",
+   "usecase": "FE-OP-09",
+   "clip": "Restricted-Area-Dock_Worker.mp4",
+   "expect": null
+  },
+  {
+   "name": "Workers walk past parked trucks",
+   "usecase": "FE-OP-09",
+   "clip": "Dusk-Five-workers.mp4",
+   "expect": null
+  },
+  {
+   "name": "Trucks, no people",
+   "usecase": "FE-OP-09",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, day",
+   "usecase": "FE-OP-09",
+   "clip": "Day-NoPeople.mp4",
+   "expect": null
+  },
+  {
+   "name": "Night truck, limit 5 km/h",
+   "usecase": "FE-OP-10",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "zones": [
+    {
+     "name": "Road",
+     "polygon": [
+      [
+       0.62,
+       0.4
+      ],
+      [
+       0.78,
+       0.52
+      ],
+      [
+       0.25,
+       0.97
+      ],
+      [
+       0.03,
+       0.62
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "limit_kmh": 5
+   },
+   "expect": [
+    3.5,
+    7.2
+   ],
+   "why": "truck drives through the stretch at well over 5 km/h"
+  },
+  {
+   "name": "Night truck, limit 80 km/h",
+   "usecase": "FE-OP-10",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "zones": [
+    {
+     "name": "Road",
+     "polygon": [
+      [
+       0.62,
+       0.4
+      ],
+      [
+       0.78,
+       0.52
+      ],
+      [
+       0.25,
+       0.97
+      ],
+      [
+       0.03,
+       0.62
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "limit_kmh": 80
+   },
+   "expect": null
+  },
+  {
+   "name": "Reach stacker, limit 3 km/h",
+   "usecase": "FE-OP-10",
+   "clip": "Vehicle person proximity.mp4",
+   "zones": [
+    {
+     "name": "Right roadway",
+     "polygon": [
+      [
+       0.58,
+       0.98
+      ],
+      [
+       0.99,
+       0.98
+      ],
+      [
+       0.62,
+       0.25
+      ],
+      [
+       0.4,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "limit_kmh": 3
+   },
+   "expect": [
+    4.0,
+    9.9
+   ],
+   "why": "reach stacker drives off at walking pace or faster"
+  },
+  {
+   "name": "Reach stacker, limit 40 km/h",
+   "usecase": "FE-OP-10",
+   "clip": "Vehicle person proximity.mp4",
+   "zones": [
+    {
+     "name": "Right roadway",
+     "polygon": [
+      [
+       0.58,
+       0.98
+      ],
+      [
+       0.99,
+       0.98
+      ],
+      [
+       0.62,
+       0.25
+      ],
+      [
+       0.4,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "limit_kmh": 40
+   },
+   "expect": null
+  },
+  {
+   "name": "Parked cars, limit 5 km/h",
+   "usecase": "FE-OP-10",
+   "clip": "download (2).mp4",
+   "zones": [
+    {
+     "name": "Car park west",
+     "polygon": [
+      [
+       0.02,
+       0.55
+      ],
+      [
+       0.45,
+       0.55
+      ],
+      [
+       0.45,
+       0.95
+      ],
+      [
+       0.02,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "limit_kmh": 5
+   },
+   "expect": null,
+   "why": "box jitter of parked cars must not read as speed"
+  },
+  {
+   "name": "Night truck, right way",
+   "usecase": "FE-OP-11",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "zones": [
+    {
+     "name": "Road",
+     "polygon": [
+      [
+       0.62,
+       0.4
+      ],
+      [
+       0.78,
+       0.52
+      ],
+      [
+       0.25,
+       0.97
+      ],
+      [
+       0.03,
+       0.62
+      ]
+     ]
+    }
+   ],
+   "settings": {},
+   "expect": null
+  },
+  {
+   "name": "Night truck, lane set the other way",
+   "usecase": "FE-OP-11",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "zones": [
+    {
+     "name": "Road",
+     "polygon": [
+      [
+       0.62,
+       0.4
+      ],
+      [
+       0.78,
+       0.52
+      ],
+      [
+       0.25,
+       0.97
+      ],
+      [
+       0.03,
+       0.62
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "allowed": "from end 3–4 to end 1–2"
+   },
+   "expect": [
+    3.5,
+    7.2
+   ]
+  },
+  {
+   "name": "Reach stacker drives away, lane set towards camera",
+   "usecase": "FE-OP-11",
+   "clip": "Vehicle person proximity.mp4",
+   "zones": [
+    {
+     "name": "Right roadway",
+     "polygon": [
+      [
+       0.58,
+       0.98
+      ],
+      [
+       0.99,
+       0.98
+      ],
+      [
+       0.62,
+       0.25
+      ],
+      [
+       0.4,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "allowed": "from end 3–4 to end 1–2"
+   },
+   "expect": [
+    4.0,
+    9.9
+   ]
+  },
+  {
+   "name": "Reach stacker drives away, lane set away",
+   "usecase": "FE-OP-11",
+   "clip": "Vehicle person proximity.mp4",
+   "zones": [
+    {
+     "name": "Right roadway",
+     "polygon": [
+      [
+       0.58,
+       0.98
+      ],
+      [
+       0.99,
+       0.98
+      ],
+      [
+       0.62,
+       0.25
+      ],
+      [
+       0.4,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "settings": {},
+   "expect": null
+  },
+  {
+   "name": "Parked cars",
+   "usecase": "FE-OP-11",
+   "clip": "download (2).mp4",
+   "zones": [
+    {
+     "name": "Car park west",
+     "polygon": [
+      [
+       0.02,
+       0.55
+      ],
+      [
+       0.45,
+       0.55
+      ],
+      [
+       0.45,
+       0.95
+      ],
+      [
+       0.02,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "settings": {},
+   "expect": null
+  },
+  {
+   "name": "Parked rows in a no-parking zone, 5 s",
+   "usecase": "FE-OP-14",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+   "settings": {
+    "stopped_s": 5
+   },
+   "zones": [
+    {
+     "name": "No parking",
+     "polygon": [
+      [
+       0,
+       0.45
+      ],
+      [
+       0.33,
+       0.45
+      ],
+      [
+       0.33,
+       0.68
+      ],
+      [
+       0,
+       0.68
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    4.5,
+    6.5
+   ]
+  },
+  {
+   "name": "Aisle with a moving and a spinning car, 3 s",
+   "usecase": "FE-OP-14",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+   "settings": {
+    "stopped_s": 3
+   },
+   "zones": [
+    {
+     "name": "Aisle",
+     "polygon": [
+      [
+       0.42,
+       0.5
+      ],
+      [
+       0.88,
+       0.5
+      ],
+      [
+       0.88,
+       0.8
+      ],
+      [
+       0.42,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "expect": null
+  },
+  {
+   "name": "Moving traffic on a road, 3 s",
+   "usecase": "FE-OP-14",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+   "settings": {
+    "stopped_s": 3
+   },
+   "zones": [
+    {
+     "name": "Near lanes",
+     "polygon": [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.9,
+       0.03
+      ],
+      [
+       0.85,
+       0.36
+      ],
+      [
+       0.36,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "expect": null
+  },
+  {
+   "name": "Parked lorries beside walkway, 5 s",
+   "usecase": "FE-OP-14",
+   "clip": "Dusk-Five-workers.mp4",
+   "settings": {
+    "stopped_s": 5
+   },
+   "zones": [
+    {
+     "name": "Lorry bay",
+     "polygon": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.4,
+       0.4
+      ],
+      [
+       0.4,
+       0.72
+      ],
+      [
+       0,
+       0.72
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    4.5,
+    6.5
+   ]
+  },
+  {
+   "name": "Ferry car park, parked cars, 5 s",
+   "usecase": "FE-OP-14",
+   "clip": "download (2).mp4",
+   "settings": {
+    "stopped_s": 5
+   },
+   "zones": [
+    {
+     "name": "Car park",
+     "polygon": [
+      [
+       0.05,
+       0.5
+      ],
+      [
+       0.95,
+       0.5
+      ],
+      [
+       0.95,
+       0.85
+      ],
+      [
+       0.05,
+       0.85
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    4.5,
+    6.5
+   ]
+  },
+  {
+   "name": "Reach stacker driving on quay, 3 s",
+   "usecase": "FE-OP-14",
+   "clip": "Vehicle person proximity.mp4",
+   "settings": {
+    "stopped_s": 3
+   },
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Night truck driving past, 3 s",
+   "usecase": "FE-OP-14",
+   "clip": "NIght-trucks-NoPeople.mp4",
+   "settings": {
+    "stopped_s": 3
+   },
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Empty yard, 3 s",
+   "usecase": "FE-OP-14",
+   "clip": "Day-NoPeople.mp4",
+   "settings": {
+    "stopped_s": 3
+   },
+   "zones": "lower60",
+   "expect": null
+  },
+  {
+   "name": "Two people walk across the bays, off the walkway",
+   "usecase": "FE-PS-18",
+   "clip": "gemini_generated_video_c33d4b81.mp4",
+   "zones": [
+    {
+     "name": "Walkway along the stack",
+     "polygon": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       1.0,
+       0.58
+      ],
+      [
+       1.0,
+       0.7
+      ],
+      [
+       0.0,
+       0.72
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    3.0,
+    5.0
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Worker beside the hanging pallet while the forklift lifts",
+   "usecase": "FE-OP-03",
+   "clip": "gemini_generated_video_3ad5f25a.mp4",
+   "zones": [
+    {
+     "name": "Pallet lift",
+     "polygon": [
+      [
+       0.6,
+       0.42
+      ],
+      [
+       0.8,
+       0.42
+      ],
+      [
+       0.8,
+       0.72
+      ],
+      [
+       0.6,
+       0.72
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "watch": "only while equipment is in the zone"
+   },
+   "expect": [
+    0.2,
+    1.0
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Dusk workers cross the gate line walking in",
+   "usecase": "FE-SC-01",
+   "clip": "Dusk-Five-workers.mp4",
+   "zones": [
+    {
+     "name": "Gate line",
+     "polygon": [
+      [
+       0.3,
+       0.75
+      ],
+      [
+       1.0,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "direction": "from side A to side B"
+   },
+   "expect": [
+    4.0,
+    5.5
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Dusk workers walk in; only walking out alerts",
+   "usecase": "FE-SC-01",
+   "clip": "Dusk-Five-workers.mp4",
+   "zones": [
+    {
+     "name": "Gate line",
+     "polygon": [
+      [
+       0.3,
+       0.75
+      ],
+      [
+       1.0,
+       0.75
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "direction": "from side B to side A"
+   },
+   "expect": null,
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Car and loader drive against the set direction (lane set the other way)",
+   "usecase": "FE-OP-11",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+   "zones": [
+    {
+     "name": "Near lanes",
+     "polygon": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       0.15,
+       1.0
+      ],
+      [
+       0.95,
+       0.32
+      ],
+      [
+       0.88,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "allowed": "from end 3–4 to end 1–2"
+   },
+   "expect": [
+    4.5,
+    6.5
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Car and loader drive the allowed way",
+   "usecase": "FE-OP-11",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+   "zones": [
+    {
+     "name": "Near lanes",
+     "polygon": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       0.15,
+       1.0
+      ],
+      [
+       0.95,
+       0.32
+      ],
+      [
+       0.88,
+       0.05
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "allowed": "from end 1–2 to end 3–4"
+   },
+   "expect": null,
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Person sitting in the rain using a phone",
+   "usecase": "FE-PS-10",
+   "clip": "gemini_generated_video_01f5eab0.mp4",
+   "zones": [],
+   "expect": [
+    1.0,
+    2.5
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Dock workers, no phones",
+   "usecase": "FE-PS-10",
+   "clip": "Dock area.mp4",
+   "zones": [],
+   "expect": null,
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Walker enters the margin round the DG stack",
+   "usecase": "FE-OP-27",
+   "clip": "gemini_generated_video_c33d4b81.mp4",
+   "zones": [
+    {
+     "name": "DG stack + margin",
+     "polygon": [
+      [
+       0.22,
+       0.55
+      ],
+      [
+       0.86,
+       0.5
+      ],
+      [
+       0.86,
+       0.78
+      ],
+      [
+       0.22,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "expect": [
+    7.0,
+    8.5
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Car drives through the exit stop line without stopping",
+   "usecase": "FE-OP-46",
+   "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+   "zones": [
+    {
+     "name": "Stop line",
+     "polygon": [
+      [
+       0.8,
+       0.6
+      ],
+      [
+       0.8,
+       0.88
+      ]
+     ]
+    }
+   ],
+   "settings": {
+    "direction": "from side B to side A"
+   },
+   "expect": [
+    4.2,
+    5.2
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Helmetless worker and suited visitor",
+   "usecase": "FE-PS-01",
+   "clip": "gemini_generated_video_3ad5f25a.mp4",
+   "zones": [],
+   "expect": [
+    2.0,
+    3.2
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Dusk workers in beanies and a hood",
+   "usecase": "FE-PS-01",
+   "clip": "Dusk-Five-workers.mp4",
+   "zones": [],
+   "expect": [
+    1.5,
+    5.0
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Dock workers all in helmets and vests",
+   "usecase": "FE-PS-01",
+   "clip": "Dock area.mp4",
+   "zones": [],
+   "expect": null,
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Fire on the quay at night",
+   "usecase": "FE-PV-01",
+   "clip": "Fire alert.mp4",
+   "zones": [],
+   "expect": [
+    1.0,
+    2.0
+   ],
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  },
+  {
+   "name": "Night quay, no fire",
+   "usecase": "FE-PV-01",
+   "clip": "Night-NoPeople.mp4",
+   "zones": [],
+   "expect": null,
+   "why": "added 28 Dec 2026 with the 13-rule set; expected window from the site runs at 3 and 5 fps, checked on the alert pictures"
+  }
+ ],
+ "grounds": {
+  "Vehicle person proximity.mp4": {
+   "measurements": [
+    {
+     "kind": "height",
+     "a": [
+      0.0646,
+      0.8136
+     ],
+     "b": [
+      0.0646,
+      0.6178
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 0.0
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.4277,
+      0.6189
+     ],
+     "b": [
+      0.4277,
+      0.46
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 0.0
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.4595,
+      0.6635
+     ],
+     "b": [
+      0.4595,
+      0.4849
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 0.0
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.4249,
+      0.6331
+     ],
+     "b": [
+      0.4249,
+      0.4708
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 2.5
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.4804,
+      0.7329
+     ],
+     "b": [
+      0.4804,
+      0.5268
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 2.5
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.4154,
+      0.5925
+     ],
+     "b": [
+      0.4154,
+      0.4406
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 5.0
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.5169,
+      0.8021
+     ],
+     "b": [
+      0.5169,
+      0.5713
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 5.0
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.3968,
+      0.5551
+     ],
+     "b": [
+      0.3968,
+      0.4142
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 7.5
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.3629,
+      0.7628
+     ],
+     "b": [
+      0.3629,
+      0.5243
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 7.5
+    }
+   ],
+   "lens": "normal"
+  },
+  "download (2).mp4": {
+   "measurements": [
+    {
+     "kind": "height",
+     "a": [
+      0.1794,
+      0.7075
+     ],
+     "b": [
+      0.1794,
+      0.6321
+     ],
+     "metres": 1.7,
+     "label": "Person (found)",
+     "weight": 0.5,
+     "auto": true,
+     "t": 9.2
+    },
+    {
+     "kind": "horizon",
+     "a": [
+      0.3,
+      0.367
+     ],
+     "b": [
+      0.75,
+      0.383
+     ],
+     "metres": 0,
+     "label": "Horizon (far shore)"
+    }
+   ],
+   "lens": "normal"
+  },
+  "NIght-trucks-NoPeople.mp4": {
+   "measurements": [
+    {
+     "kind": "height",
+     "a": [
+      0.6757,
+      0.5167
+     ],
+     "b": [
+      0.6757,
+      0.335
+     ],
+     "metres": 4.0,
+     "label": "Truck with container, top",
+     "t": 3.417
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.5615,
+      0.6006
+     ],
+     "b": [
+      0.5615,
+      0.3574
+     ],
+     "metres": 4.0,
+     "label": "Truck with container, top",
+     "t": 4.417
+    }
+   ],
+   "lens": "normal"
+  },
+  "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4": {
+   "measurements": [
+    {
+     "kind": "length",
+     "a": [
+      0.0694,
+      0.6348
+     ],
+     "b": [
+      0.4748,
+      0.3294
+     ],
+     "metres": 10.0,
+     "label": "Parking bay, width",
+     "weight": 1.0,
+     "auto": false,
+     "t": null
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.2177,
+      0.2314
+     ],
+     "b": [
+      0.2161,
+      0.1418
+     ],
+     "metres": 1.7,
+     "label": "Person",
+     "weight": 1.0,
+     "auto": false,
+     "t": null
+    }
+   ],
+   "camera_height_m": 10.0,
+   "lens": "normal",
+   "frame_t": 0.0
+  },
+  "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4": {
+   "measurements": [
+    {
+     "kind": "horizon",
+     "a": [
+      0.5965,
+      0.2254
+     ],
+     "b": [
+      0.7707,
+      0.2254
+     ],
+     "metres": 0.0,
+     "label": "Horizon",
+     "weight": 1.0,
+     "auto": false,
+     "t": null
+    },
+    {
+     "kind": "length",
+     "a": [
+      0.2612,
+      0.6269
+     ],
+     "b": [
+      0.4586,
+      0.6658
+     ],
+     "metres": 4.5,
+     "label": "Car, length",
+     "weight": 1.0,
+     "auto": false,
+     "t": null
+    },
+    {
+     "kind": "height",
+     "a": [
+      0.3861,
+      0.6658
+     ],
+     "b": [
+      0.3861,
+      0.5492
+     ],
+     "metres": 1.5,
+     "label": "Car, height",
+     "weight": 1.0,
+     "auto": false,
+     "t": null
+    }
+   ],
+   "camera_height_m": null,
+   "lens": "normal",
+   "frame_t": 0.0
+  }
+ }
+}

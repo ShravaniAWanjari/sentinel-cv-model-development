@@ -1,0 +1,8 @@
+# ByteTrack settings for 3-8 analysed frames a second (YoloDetector only; the default RF-DETR detector uses the same values in rfdetr_detector.py TRACKER)
+tracker_type: bytetrack
+track_high_thresh: 0.3
+track_low_thresh: 0.1
+new_track_thresh: 0.4
+track_buffer: 15        # frames a lost track is kept (3 s at 5 fps)
+match_thresh: 0.8
+fuse_score: true

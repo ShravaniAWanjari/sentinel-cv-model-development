@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentinel – use-case testing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>Sentinel</strong> <span class="muted">use-case testing</span>
+  <nav>
+    <button data-tab="clips">1 Clips</button>
+    <button data-tab="rules">2 Rules</button>
+    <button data-tab="alerts">3 Alerts <span id="new-count" class="badge" hidden></span></button>
+  </nav>
+</header>
+<main>
+  <section id="clips" hidden></section>
+  <section id="rules" hidden></section>
+  <section id="alerts" hidden></section>
+  <section id="ground" hidden></section>
+</main>
+<div id="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

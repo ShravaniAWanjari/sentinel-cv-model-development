@@ -1,0 +1,703 @@
+{
+ "thr": 0.4,
+ "models": [
+  "yolo11s",
+  "yolo26s",
+  "yolo26m",
+  "rfdetr-small",
+  "rfdetr-small@640",
+  "rfdetr-small@768"
+ ],
+ "sets": {
+  "coco": {
+   "yolo11s": {
+    "person": {
+     "found": 7663,
+     "missed": 3114,
+     "false": 429,
+     "duplicate": 71,
+     "precision": 0.9387480093103026,
+     "recall": 0.7110513129813492,
+     "f1": 0.8091869060190073
+    },
+    "vehicle": {
+     "found": 1627,
+     "missed": 988,
+     "false": 139,
+     "duplicate": 42,
+     "precision": 0.8998893805309734,
+     "recall": 0.6221797323135755,
+     "f1": 0.7356997513000226
+    },
+    "motorcycle": {
+     "found": 231,
+     "missed": 136,
+     "false": 10,
+     "duplicate": 2,
+     "precision": 0.9506172839506173,
+     "recall": 0.6294277929155313,
+     "f1": 0.7573770491803279
+    },
+    "bicycle": {
+     "found": 151,
+     "missed": 163,
+     "false": 17,
+     "duplicate": 1,
+     "precision": 0.893491124260355,
+     "recall": 0.48089171974522293,
+     "f1": 0.6252587991718427
+    },
+    "boat": {
+     "found": 174,
+     "missed": 250,
+     "false": 25,
+     "duplicate": 4,
+     "precision": 0.8571428571428571,
+     "recall": 0.41037735849056606,
+     "f1": 0.5550239234449762
+    },
+    "cell phone": {
+     "found": 132,
+     "missed": 130,
+     "false": 39,
+     "duplicate": 6,
+     "precision": 0.7457627118644068,
+     "recall": 0.5038167938931297,
+     "f1": 0.6013667425968109
+    },
+    "all": {
+     "found": 9978,
+     "missed": 4781,
+     "false": 659,
+     "duplicate": 126,
+     "precision": 0.9270649447180154,
+     "recall": 0.6760620638254624,
+     "f1": 0.7819136431314161
+    }
+   },
+   "yolo26s": {
+    "person": {
+     "found": 7782,
+     "missed": 2995,
+     "false": 403,
+     "duplicate": 58,
+     "precision": 0.9440737595535605,
+     "recall": 0.7220933469425629,
+     "f1": 0.8182965299684543
+    },
+    "vehicle": {
+     "found": 1655,
+     "missed": 960,
+     "false": 129,
+     "duplicate": 53,
+     "precision": 0.9009254218835057,
+     "recall": 0.6328871892925431,
+     "f1": 0.743486073674753
+    },
+    "motorcycle": {
+     "found": 228,
+     "missed": 139,
+     "false": 13,
+     "duplicate": 1,
+     "precision": 0.9421487603305785,
+     "recall": 0.6212534059945504,
+     "f1": 0.7487684729064039
+    },
+    "bicycle": {
+     "found": 140,
+     "missed": 174,
+     "false": 10,
+     "duplicate": 4,
+     "precision": 0.9090909090909091,
+     "recall": 0.445859872611465,
+     "f1": 0.5982905982905983
+    },
+    "boat": {
+     "found": 172,
+     "missed": 252,
+     "false": 15,
+     "duplicate": 2,
+     "precision": 0.91005291005291,
+     "recall": 0.4056603773584906,
+     "f1": 0.5611745513866232
+    },
+    "cell phone": {
+     "found": 132,
+     "missed": 130,
+     "false": 41,
+     "duplicate": 3,
+     "precision": 0.75,
+     "recall": 0.5038167938931297,
+     "f1": 0.6027397260273972
+    },
+    "all": {
+     "found": 10109,
+     "missed": 4650,
+     "false": 611,
+     "duplicate": 121,
+     "precision": 0.9324785536389631,
+     "recall": 0.6849380039298055,
+     "f1": 0.789765625
+    }
+   },
+   "yolo26m": {
+    "person": {
+     "found": 8136,
+     "missed": 2641,
+     "false": 473,
+     "duplicate": 86,
+     "precision": 0.9357101782633698,
+     "recall": 0.7549410782221397,
+     "f1": 0.8356614626129827
+    },
+    "vehicle": {
+     "found": 1789,
+     "missed": 826,
+     "false": 157,
+     "duplicate": 63,
+     "precision": 0.8904927824788452,
+     "recall": 0.6841300191204589,
+     "f1": 0.7737889273356402
+    },
+    "motorcycle": {
+     "found": 241,
+     "missed": 126,
+     "false": 8,
+     "duplicate": 2,
+     "precision": 0.9601593625498008,
+     "recall": 0.6566757493188011,
+     "f1": 0.7799352750809062
+    },
+    "bicycle": {
+     "found": 164,
+     "missed": 150,
+     "false": 10,
+     "duplicate": 6,
+     "precision": 0.9111111111111111,
+     "recall": 0.5222929936305732,
+     "f1": 0.6639676113360323
+    },
+    "boat": {
+     "found": 185,
+     "missed": 239,
+     "false": 26,
+     "duplicate": 5,
+     "precision": 0.8564814814814815,
+     "recall": 0.4363207547169811,
+     "f1": 0.578125
+    },
+    "cell phone": {
+     "found": 162,
+     "missed": 100,
+     "false": 49,
+     "duplicate": 1,
+     "precision": 0.7641509433962265,
+     "recall": 0.6183206106870229,
+     "f1": 0.6835443037974684
+    },
+    "all": {
+     "found": 10677,
+     "missed": 4082,
+     "false": 723,
+     "duplicate": 163,
+     "precision": 0.923376286430857,
+     "recall": 0.7234229961379497,
+     "f1": 0.8112605425119671
+    }
+   },
+   "rfdetr-small": {
+    "person": {
+     "found": 8454,
+     "missed": 2323,
+     "false": 523,
+     "duplicate": 152,
+     "precision": 0.9260598093986198,
+     "recall": 0.7844483622529461,
+     "f1": 0.8493921430724405
+    },
+    "vehicle": {
+     "found": 1914,
+     "missed": 701,
+     "false": 233,
+     "duplicate": 87,
+     "precision": 0.8567591763652641,
+     "recall": 0.7319311663479924,
+     "f1": 0.7894411218808002
+    },
+    "motorcycle": {
+     "found": 271,
+     "missed": 96,
+     "false": 24,
+     "duplicate": 7,
+     "precision": 0.8973509933774835,
+     "recall": 0.7384196185286104,
+     "f1": 0.8101644245142003
+    },
+    "bicycle": {
+     "found": 190,
+     "missed": 124,
+     "false": 18,
+     "duplicate": 6,
+     "precision": 0.8878504672897196,
+     "recall": 0.6050955414012739,
+     "f1": 0.7196969696969696
+    },
+    "boat": {
+     "found": 260,
+     "missed": 164,
+     "false": 63,
+     "duplicate": 8,
+     "precision": 0.7854984894259819,
+     "recall": 0.6132075471698113,
+     "f1": 0.6887417218543045
+    },
+    "cell phone": {
+     "found": 162,
+     "missed": 100,
+     "false": 48,
+     "duplicate": 3,
+     "precision": 0.7605633802816901,
+     "recall": 0.6183206106870229,
+     "f1": 0.6821052631578948
+    },
+    "all": {
+     "found": 11251,
+     "missed": 3508,
+     "false": 909,
+     "duplicate": 263,
+     "precision": 0.9056588585687837,
+     "recall": 0.7623145199539264,
+     "f1": 0.8278272386137886
+    }
+   },
+   "rfdetr-small@640": {
+    "person": {
+     "found": 8621,
+     "missed": 2156,
+     "false": 594,
+     "duplicate": 197,
+     "precision": 0.9159583510412239,
+     "recall": 0.7999443258791872,
+     "f1": 0.8540294219624548
+    },
+    "vehicle": {
+     "found": 1991,
+     "missed": 624,
+     "false": 269,
+     "duplicate": 74,
+     "precision": 0.8530419880034276,
+     "recall": 0.761376673040153,
+     "f1": 0.804606991311376
+    },
+    "motorcycle": {
+     "found": 268,
+     "missed": 99,
+     "false": 14,
+     "duplicate": 7,
+     "precision": 0.9273356401384083,
+     "recall": 0.7302452316076294,
+     "f1": 0.8170731707317073
+    },
+    "bicycle": {
+     "found": 191,
+     "missed": 123,
+     "false": 16,
+     "duplicate": 5,
+     "precision": 0.9009433962264151,
+     "recall": 0.60828025477707,
+     "f1": 0.7262357414448668
+    },
+    "boat": {
+     "found": 266,
+     "missed": 158,
+     "false": 59,
+     "duplicate": 10,
+     "precision": 0.7940298507462686,
+     "recall": 0.6273584905660378,
+     "f1": 0.7009222661396575
+    },
+    "cell phone": {
+     "found": 182,
+     "missed": 80,
+     "false": 38,
+     "duplicate": 2,
+     "precision": 0.8198198198198198,
+     "recall": 0.6946564885496184,
+     "f1": 0.7520661157024794
+    },
+    "all": {
+     "found": 11519,
+     "missed": 3240,
+     "false": 990,
+     "duplicate": 295,
+     "precision": 0.8996407372696033,
+     "recall": 0.7804729317704452,
+     "f1": 0.8358306425280267
+    }
+   },
+   "rfdetr-small@768": {
+    "person": {
+     "found": 8762,
+     "missed": 2015,
+     "false": 579,
+     "duplicate": 178,
+     "precision": 0.9204748397940961,
+     "recall": 0.8130277442702051,
+     "f1": 0.8634213638155301
+    },
+    "vehicle": {
+     "found": 2029,
+     "missed": 586,
+     "false": 252,
+     "duplicate": 84,
+     "precision": 0.8579281183932347,
+     "recall": 0.7759082217973231,
+     "f1": 0.8148594377510041
+    },
+    "motorcycle": {
+     "found": 273,
+     "missed": 94,
+     "false": 20,
+     "duplicate": 10,
+     "precision": 0.900990099009901,
+     "recall": 0.7438692098092643,
+     "f1": 0.8149253731343284
+    },
+    "bicycle": {
+     "found": 192,
+     "missed": 122,
+     "false": 25,
+     "duplicate": 8,
+     "precision": 0.8533333333333334,
+     "recall": 0.6114649681528662,
+     "f1": 0.7124304267161411
+    },
+    "boat": {
+     "found": 273,
+     "missed": 151,
+     "false": 52,
+     "duplicate": 6,
+     "precision": 0.824773413897281,
+     "recall": 0.6438679245283019,
+     "f1": 0.7231788079470197
+    },
+    "cell phone": {
+     "found": 181,
+     "missed": 81,
+     "false": 42,
+     "duplicate": 3,
+     "precision": 0.8008849557522124,
+     "recall": 0.6908396946564885,
+     "f1": 0.7418032786885246
+    },
+    "all": {
+     "found": 11710,
+     "missed": 3049,
+     "false": 970,
+     "duplicate": 289,
+     "precision": 0.9029223533040327,
+     "recall": 0.7934141879531134,
+     "f1": 0.8446335833814195
+    }
+   }
+  },
+  "forklift": {
+   "yolo11s": {
+    "person": {
+     "found": 296,
+     "missed": 119,
+     "false": 13,
+     "duplicate": 2,
+     "precision": 0.9517684887459807,
+     "recall": 0.7132530120481928,
+     "f1": 0.8154269972451792
+    },
+    "forklift": {
+     "found": 200,
+     "missed": 258,
+     "false": 110,
+     "duplicate": 15,
+     "precision": 0.6153846153846154,
+     "recall": 0.4366812227074236,
+     "f1": 0.5108556832694764
+    },
+    "all": {
+     "found": 496,
+     "missed": 377,
+     "false": 123,
+     "duplicate": 17,
+     "precision": 0.779874213836478,
+     "recall": 0.56815578465063,
+     "f1": 0.6573889993373094
+    }
+   },
+   "yolo26s": {
+    "person": {
+     "found": 309,
+     "missed": 106,
+     "false": 16,
+     "duplicate": 2,
+     "precision": 0.944954128440367,
+     "recall": 0.744578313253012,
+     "f1": 0.8328840970350405
+    },
+    "forklift": {
+     "found": 219,
+     "missed": 239,
+     "false": 133,
+     "duplicate": 32,
+     "precision": 0.5703125,
+     "recall": 0.4781659388646288,
+     "f1": 0.5201900237529691
+    },
+    "all": {
+     "found": 528,
+     "missed": 345,
+     "false": 149,
+     "duplicate": 34,
+     "precision": 0.7426160337552743,
+     "recall": 0.6048109965635738,
+     "f1": 0.6666666666666667
+    }
+   },
+   "yolo26m": {
+    "person": {
+     "found": 323,
+     "missed": 92,
+     "false": 25,
+     "duplicate": 1,
+     "precision": 0.9255014326647565,
+     "recall": 0.7783132530120482,
+     "f1": 0.8455497382198954
+    },
+    "forklift": {
+     "found": 207,
+     "missed": 251,
+     "false": 177,
+     "duplicate": 36,
+     "precision": 0.4928571428571429,
+     "recall": 0.4519650655021834,
+     "f1": 0.47152619589977224
+    },
+    "all": {
+     "found": 530,
+     "missed": 343,
+     "false": 202,
+     "duplicate": 37,
+     "precision": 0.6892067620286085,
+     "recall": 0.6071019473081328,
+     "f1": 0.6455542021924482
+    }
+   },
+   "rfdetr-small": {
+    "person": {
+     "found": 358,
+     "missed": 57,
+     "false": 43,
+     "duplicate": 12,
+     "precision": 0.8668280871670703,
+     "recall": 0.8626506024096385,
+     "f1": 0.8647342995169082
+    },
+    "forklift": {
+     "found": 299,
+     "missed": 159,
+     "false": 206,
+     "duplicate": 24,
+     "precision": 0.5652173913043478,
+     "recall": 0.6528384279475983,
+     "f1": 0.6058763931104357
+    },
+    "all": {
+     "found": 657,
+     "missed": 216,
+     "false": 249,
+     "duplicate": 36,
+     "precision": 0.697452229299363,
+     "recall": 0.7525773195876289,
+     "f1": 0.7239669421487602
+    }
+   },
+   "rfdetr-small@640": {
+    "person": {
+     "found": 364,
+     "missed": 51,
+     "false": 45,
+     "duplicate": 9,
+     "precision": 0.8708133971291866,
+     "recall": 0.8771084337349397,
+     "f1": 0.8739495798319328
+    },
+    "forklift": {
+     "found": 295,
+     "missed": 163,
+     "false": 214,
+     "duplicate": 17,
+     "precision": 0.5608365019011406,
+     "recall": 0.6441048034934498,
+     "f1": 0.5995934959349594
+    },
+    "all": {
+     "found": 659,
+     "missed": 214,
+     "false": 259,
+     "duplicate": 26,
+     "precision": 0.698093220338983,
+     "recall": 0.7548682703321878,
+     "f1": 0.7253714914694551
+    }
+   },
+   "rfdetr-small@768": {
+    "person": {
+     "found": 366,
+     "missed": 49,
+     "false": 41,
+     "duplicate": 10,
+     "precision": 0.8776978417266187,
+     "recall": 0.8819277108433735,
+     "f1": 0.8798076923076923
+    },
+    "forklift": {
+     "found": 293,
+     "missed": 165,
+     "false": 214,
+     "duplicate": 17,
+     "precision": 0.5591603053435115,
+     "recall": 0.6397379912663755,
+     "f1": 0.5967413441955193
+    },
+    "all": {
+     "found": 659,
+     "missed": 214,
+     "false": 255,
+     "duplicate": 27,
+     "precision": 0.7003188097768331,
+     "recall": 0.7548682703321878,
+     "f1": 0.7265711135611908
+    }
+   }
+  },
+  "mot": {
+   "yolo11s": {
+    "person": {
+     "found": 667,
+     "missed": 224,
+     "false": 14,
+     "duplicate": 6,
+     "precision": 0.9708879184861717,
+     "recall": 0.7485970819304153,
+     "f1": 0.8453738910012676
+    },
+    "all": {
+     "found": 667,
+     "missed": 224,
+     "false": 14,
+     "duplicate": 6,
+     "precision": 0.9708879184861717,
+     "recall": 0.7485970819304153,
+     "f1": 0.8453738910012676
+    }
+   },
+   "yolo26s": {
+    "person": {
+     "found": 681,
+     "missed": 210,
+     "false": 15,
+     "duplicate": 2,
+     "precision": 0.9756446991404012,
+     "recall": 0.7643097643097643,
+     "f1": 0.8571428571428572
+    },
+    "all": {
+     "found": 681,
+     "missed": 210,
+     "false": 15,
+     "duplicate": 2,
+     "precision": 0.9756446991404012,
+     "recall": 0.7643097643097643,
+     "f1": 0.8571428571428572
+    }
+   },
+   "yolo26m": {
+    "person": {
+     "found": 689,
+     "missed": 202,
+     "false": 16,
+     "duplicate": 2,
+     "precision": 0.9745403111739745,
+     "recall": 0.7732884399551067,
+     "f1": 0.8623279098873592
+    },
+    "all": {
+     "found": 689,
+     "missed": 202,
+     "false": 16,
+     "duplicate": 2,
+     "precision": 0.9745403111739745,
+     "recall": 0.7732884399551067,
+     "f1": 0.8623279098873592
+    }
+   },
+   "rfdetr-small": {
+    "person": {
+     "found": 670,
+     "missed": 221,
+     "false": 8,
+     "duplicate": 7,
+     "precision": 0.9781021897810219,
+     "recall": 0.7519640852974186,
+     "f1": 0.850253807106599
+    },
+    "all": {
+     "found": 670,
+     "missed": 221,
+     "false": 8,
+     "duplicate": 7,
+     "precision": 0.9781021897810219,
+     "recall": 0.7519640852974186,
+     "f1": 0.850253807106599
+    }
+   },
+   "rfdetr-small@640": {
+    "person": {
+     "found": 677,
+     "missed": 214,
+     "false": 13,
+     "duplicate": 6,
+     "precision": 0.9727011494252874,
+     "recall": 0.7598204264870931,
+     "f1": 0.8531821045998739
+    },
+    "all": {
+     "found": 677,
+     "missed": 214,
+     "false": 13,
+     "duplicate": 6,
+     "precision": 0.9727011494252874,
+     "recall": 0.7598204264870931,
+     "f1": 0.8531821045998739
+    }
+   },
+   "rfdetr-small@768": {
+    "person": {
+     "found": 696,
+     "missed": 195,
+     "false": 12,
+     "duplicate": 6,
+     "precision": 0.9747899159663865,
+     "recall": 0.7811447811447811,
+     "f1": 0.8672897196261682
+    },
+    "all": {
+     "found": 696,
+     "missed": 195,
+     "false": 12,
+     "duplicate": 6,
+     "precision": 0.9747899159663865,
+     "recall": 0.7811447811447811,
+     "f1": 0.8672897196261682
+    }
+   }
+  }
+ }
+}

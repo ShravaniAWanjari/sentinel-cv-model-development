@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checked items</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --line:#ddd; --ink:#222; --mute:#777; --ok:#1d8a4a; --bad:#c62f2f; --dup:#9b3fc4; --acc:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px;
+           display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  h1 { font-size:16px; margin:0 8px 0 0; }
+  label.f { display:flex; gap:6px; align-items:center; color:var(--mute); }
+  select, button { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  a { color:var(--acc); }
+  .summary { padding:10px 16px; color:var(--mute); }
+  .summary b { color:var(--ink); }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:12px; padding:0 16px 16px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .tile canvas { width:100%; aspect-ratio:1; display:block; background:#222; }
+  .meta { padding:6px 8px 0; font-size:13px; }
+  .meta .q { color:var(--mute); }
+  .cl { padding:2px 8px 4px; font-size:13px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; color:#fff; font-size:12px; font-weight:600; }
+  .t-ok, .t-miss { background:var(--ok); } .t-fp, .t-bad { background:var(--bad); } .t-dup { background:var(--dup); } .t-q { background:#999; }
+  .btns { display:flex; gap:4px; padding:4px 8px 8px; flex-wrap:wrap; }
+  .btns button { flex:1; padding:4px 2px; font-size:12px; }
+  .btns button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tile.differs { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad); }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:center; padding:0 0 24px; }
+  .saved { color:var(--ok); font-size:13px; min-width:60px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Checked items</h1>
+  <label class="f">Data set <select id="set"><option value="forklift">Forklift set</option><option value="mot">MOT17 street</option><option value="coco">COCO photos (sample)</option></select></label>
+  <label class="f">Kind <select id="kind">
+    <option value="faint">Objects nobody caught (faint boxes)</option>
+    <option value="box">Boxes with no label</option>
+    <option value="label">Labels a model missed</option></select></label>
+  <label class="f">Claude said <select id="cv"></select></label>
+  <label class="f">Group <select id="grp"><option value="">all</option></select></label>
+  <span class="saved" id="saved"></span>
+  <a href="/">← back to box review</a>
+</header>
+<div class="summary" id="sum"></div>
+<div id="grid"></div>
+<div class="pager"><button id="prev">← Previous page</button><span id="page"></span><button id="next">Next page →</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const PER = 48;
+const WORD = { ok:'real object', fp:'nothing there', dup:'already covered', miss:'real object', bad:'bad label', '?':'unsure' };
+const CHOICES = { box:['ok','dup','fp'], faint:['ok','dup','fp'], label:['miss','bad'] };
+const BTN = { ok:'Real', dup:'Covered', fp:'Nothing', miss:'Real', bad:'Bad label' };
+const THING = g => g === 'forklift' ? 'vehicle (forklift, car, truck…)' : g;
+const QUESTION = {
+  faint: x => `Is there a ${THING(x.group)} here that no label and no box caught?`,
+  box: x => `Is this ${x.cls} box on a real ${THING(x.group)} with no label?`,
+  label: x => `Is there really a ${x.cls} here?`,
+};
+let P = null, list = [], page = 0;
+
+function checked(x) { return P.claude[x.n] !== undefined; }
+async function loadSet() {
+  P = await fetch('/api/pool?set=' + $('set').value).then(r => r.json());
+  const groups = [...new Set(P.items.map(x => x.group))];
+  $('grp').innerHTML = '<option value="">all</option>' + groups.map(g => `<option>${g}</option>`).join('');
+  fillCv(); page = 0; build();
+}
+function fillCv() {
+  const k = $('kind').value, opts = CHOICES[k].concat(['?']);
+  const prev = $('cv').value;
+  $('cv').innerHTML = '<option value="">anything</option>' + opts.map(v => `<option value="${v}">${WORD[v]}</option>`).join('');
+  $('cv').value = opts.includes(prev) ? prev : (k === 'faint' ? 'ok' : '');
+}
+function build() {
+  const k = $('kind').value, cv = $('cv').value, g = $('grp').value;
+  const mine = P.items.filter(x => x.kind === k && checked(x));
+  list = mine.filter(x => (!cv || (P.claude[x.n] || '?') === cv) && (!g || x.group === g));
+  const tally = {};
+  mine.forEach(x => { const v = P.claude[x.n] || '?'; tally[v] = (tally[v] || 0) + 1; });
+  const yours = mine.filter(x => P.you[x.n]).length, diff = mine.filter(x => P.you[x.n] && P.you[x.n] !== P.claude[x.n]).length;
+  $('sum').innerHTML = `Claude checked <b>${mine.length}</b> of ${P.items.filter(x => x.kind === k).length} of these: ` +
+    Object.entries(tally).map(([v, n]) => `<b>${n}</b> ${WORD[v]}`).join(', ') +
+    `. You have checked <b>${yours}</b>${yours ? `, and differ on <b>${diff}</b>` : ''}. Showing ${list.length}.` +
+    `<br>The yellow box is the thing to judge. Press a button to give your answer; it is saved at once.`;
+  render();
+}
+function render() {
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  page = Math.min(page, pages - 1);
+  $('page').textContent = `page ${page + 1} of ${pages}`;
+  $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
+  const grid = $('grid'); grid.innerHTML = '';
+  list.slice(page * PER, (page + 1) * PER).forEach(x => grid.appendChild(tile(x)));
+  window.scrollTo(0, 0);
+}
+function tile(x) {
+  const d = document.createElement('div'); d.className = 'tile';
+  const c = document.createElement('canvas'); c.width = c.height = 360; d.appendChild(c);
+  const cl = P.claude[x.n] || '?';
+  const info = x.kind === 'label' ? `label: ${x.cls} · missed by ${x.missed_by.length} of 6 models`
+    : `${x.cls} ${Math.round(x.score * 100)}%` + (x.kind === 'faint' ? ` · seen faintly by ${x.models.length} of 6` : ` · from ${x.members.length} of 6 models`);
+  d.insertAdjacentHTML('beforeend', `<div class="meta">${info}<div class="q">${QUESTION[x.kind](x)}</div></div>
+    <div class="cl">Claude: <span class="tag t-${cl === '?' ? 'q' : cl}">${WORD[cl]}</span></div><div class="btns"></div>`);
+  const btns = d.querySelector('.btns');
+  const paint = () => {
+    btns.querySelectorAll('button').forEach(b => b.classList.toggle('on', P.you[x.n] === b.dataset.v));
+    d.classList.toggle('differs', !!P.you[x.n] && P.you[x.n] !== P.claude[x.n]);
+  };
+  CHOICES[x.kind].forEach(v => {
+    const b = document.createElement('button'); b.textContent = BTN[v]; b.dataset.v = v;
+    b.onclick = () => save(x, P.you[x.n] === v ? null : v).then(paint);
+    btns.appendChild(b);
+  });
+  paint();
+  const img = new Image();
+  img.onload = () => draw(c, img, x);
+  img.src = `/poolimg?set=${$('set').value}&n=${x.n}`;
+  return d;
+}
+function draw(c, img, x) {
+  const g = c.getContext('2d'), b = x.box, bw = b[2] - b[0], bh = b[3] - b[1];
+  const side = Math.max(bw, bh) * 2.6 + 40, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+  const x0 = cx - side / 2, y0 = cy - side / 2, s = c.width / side;
+  g.fillStyle = '#222'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, x0, y0, side, side, 0, 0, c.width, c.height);
+  g.lineWidth = 3; g.strokeStyle = '#ffd400';
+  g.strokeRect((b[0] - x0) * s, (b[1] - y0) * s, bw * s, bh * s);
+}
+async function save(x, v) {
+  const r = await fetch('/api/poolverdicts?set=' + $('set').value, { method:'POST', body: JSON.stringify({ [x.n]: v }) });
+  if (r.ok) { if (v) P.you[x.n] = v; else delete P.you[x.n]; $('saved').textContent = 'saved ✓'; setTimeout(() => $('saved').textContent = '', 1200); }
+}
+$('set').onchange = loadSet;
+$('kind').onchange = () => { fillCv(); page = 0; build(); };
+$('cv').onchange = () => { page = 0; build(); };
+$('grp').onchange = () => { page = 0; build(); };
+$('prev').onclick = () => { page--; render(); };
+$('next').onclick = () => { page++; render(); };
+loadSet();
+</script>
+</body>
+</html>

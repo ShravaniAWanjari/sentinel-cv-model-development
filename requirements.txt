@@ -1,0 +1,16 @@
+# Sentinel use-case development (pretrained models). Pinned to versions already in use on this Mac.
+torch==2.14.1
+torchvision==0.29.1
+ultralytics==8.4.266          # YoloDetector and the fire / PPE add-ons (AGPL); 8.4+ needed for YOLO26
+rfdetr==1.14.2                # default detector, Apache 2.0
+trackers==2.7.2               # ByteTrack, Apache 2.0
+supervision==0.34.3
+opencv-python==4.11.0.86
+numpy==2.5.4
+shapely==2.0.7
+lap==0.5.12
+imageio-ffmpeg==0.6.0
+pytest==8.3.5
+fastapi==0.165.2
+uvicorn==0.56.0
+python-multipart==0.0.34

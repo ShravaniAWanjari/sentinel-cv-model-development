@@ -1,0 +1,29 @@
+# environments and caches
+.venv/
+.venv-rfdetr/
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# local data: clips, runs, alerts, snapshots, the old test site
+/data/
+/archive/
+*.mp4
+
+# model weights (download them, see detection/README.md and sandbox/da3/README.md)
+*.pt
+*.pth
+*.safetensors
+sandbox/da3/hf/
+sandbox/da3/src/
+
+# datasets and caches the eval scripts rebuild
+eval/data/
+eval/detect_cache/
+
+# frames taken from test clips
+*.jpg
+*.npz
+sandbox/da3/frames/

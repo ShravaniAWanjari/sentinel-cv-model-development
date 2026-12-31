@@ -1,0 +1,688 @@
+{
+ "meta": {
+  "chip": "Apple M5",
+  "memory_gb": 24,
+  "macos": "26.5",
+  "torch": "2.14.1",
+  "ultralytics": "8.3.221",
+  "when": "2026-12-28 14:32"
+ },
+ "runs": [
+  {
+   "rule_id": "db0a8379",
+   "usecase": "FE-OP-01",
+   "rule": "Restricted zone / perimeter intrusion",
+   "clip": "Restricted-Area-Dock_Worker",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 867.8,
+   "wall_s": 1.95,
+   "alerts_seen": 1,
+   "objects_per_frame": 1.0,
+   "ms": {
+    "decode": {
+     "mean": 9.549987631746465,
+     "p50": 9.520791936665773,
+     "p95": 10.119375074282289
+    },
+    "detect": {
+     "mean": 21.55095369865497,
+     "p50": 21.0344580700621,
+     "p95": 26.677333982661366
+    },
+    "rule": {
+     "mean": 0.011521546790997187,
+     "p50": 0.010332907550036907,
+     "p95": 0.020166044123470783
+    },
+    "annotate": {
+     "mean": 1.7480509165950395,
+     "p50": 1.7415829934179783,
+     "p95": 1.86991598457098
+    }
+   },
+   "total_ms": 32.86051379378747,
+   "max_fps": 30.431660511317315,
+   "realtime_x": 10.143886837105772,
+   "report": null
+  },
+  {
+   "rule_id": "db0a8379",
+   "usecase": "FE-OP-01",
+   "rule": "Restricted zone / perimeter intrusion",
+   "clip": "Restricted-Area-Dock_Worker",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 134.4,
+   "wall_s": 1.64,
+   "alerts_seen": 1,
+   "objects_per_frame": 1.0,
+   "ms": {
+    "decode": {
+     "mean": 5.676103674093301,
+     "p50": 5.87374996393919,
+     "p95": 5.976665997877717
+    },
+    "detect": {
+     "mean": 21.90185905473822,
+     "p50": 22.763707907870412,
+     "p95": 24.024666054174304
+    },
+    "rule": {
+     "mean": 0.010557665905736863,
+     "p50": 0.009958981536328793,
+     "p95": 0.0126248924061656
+    },
+    "annotate": {
+     "mean": 1.6536409768493885,
+     "p50": 1.6730829374864697,
+     "p95": 1.7540829721838236
+    }
+   },
+   "total_ms": 29.242161371586647,
+   "max_fps": 34.19719860282479,
+   "realtime_x": 6.839439720564958,
+   "report": null
+  },
+  {
+   "rule_id": "ceb9dd08",
+   "usecase": "FE-OP-09",
+   "rule": "Pedestrian\u2013vehicle / equipment proximity (man\u2013machine)",
+   "clip": "Vehicle person proximity",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 151.4,
+   "wall_s": 1.27,
+   "alerts_seen": 2,
+   "objects_per_frame": 2.9,
+   "ms": {
+    "decode": {
+     "mean": 9.595362702384591,
+     "p50": 9.505792055279016,
+     "p95": 9.761416004039347
+    },
+    "detect": {
+     "mean": 25.15348767068375,
+     "p50": 23.65266706328839,
+     "p95": 31.13612497691065
+    },
+    "rule": {
+     "mean": 0.01469907281851327,
+     "p50": 0.016666017472743988,
+     "p95": 0.02616702113300562
+    },
+    "annotate": {
+     "mean": 0.8427530647841869,
+     "p50": 0.8632919052615762,
+     "p95": 1.0941660730168223
+    }
+   },
+   "total_ms": 35.60630251067104,
+   "max_fps": 28.084915576401247,
+   "realtime_x": 9.361638525467082,
+   "report": null
+  },
+  {
+   "rule_id": "ceb9dd08",
+   "usecase": "FE-OP-09",
+   "rule": "Pedestrian\u2013vehicle / equipment proximity (man\u2013machine)",
+   "clip": "Vehicle person proximity",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 144.8,
+   "wall_s": 1.88,
+   "alerts_seen": 3,
+   "objects_per_frame": 3.0,
+   "ms": {
+    "decode": {
+     "mean": 5.712578038467055,
+     "p50": 5.925291916355491,
+     "p95": 6.042917026206851
+    },
+    "detect": {
+     "mean": 27.59487685955506,
+     "p50": 26.778000057674944,
+     "p95": 33.70287490542978
+    },
+    "rule": {
+     "mean": 0.013745486478697746,
+     "p50": 0.015749945305287838,
+     "p95": 0.020332983694970608
+    },
+    "annotate": {
+     "mean": 0.856309405904501,
+     "p50": 0.8627920178696513,
+     "p95": 0.9978750022128224
+    }
+   },
+   "total_ms": 34.17750979040532,
+   "max_fps": 29.25900705266511,
+   "realtime_x": 5.851801410533022,
+   "report": null
+  },
+  {
+   "rule_id": "2afe7562",
+   "usecase": "FE-OP-10",
+   "rule": "Vehicle speeding",
+   "clip": "Parking lot",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 174.0,
+   "wall_s": 1.95,
+   "alerts_seen": 0,
+   "objects_per_frame": 19.0,
+   "ms": {
+    "decode": {
+     "mean": 9.530259128142562,
+     "p50": 9.536625002510846,
+     "p95": 9.629832929931581
+    },
+    "detect": {
+     "mean": 47.07177941842625,
+     "p50": 47.175583080388606,
+     "p95": 48.96241705864668
+    },
+    "rule": {
+     "mean": 0.07992273593252455,
+     "p50": 0.08079200051724911,
+     "p95": 0.08441705722361803
+    },
+    "annotate": {
+     "mean": 2.0689692098164447,
+     "p50": 2.074291929602623,
+     "p95": 2.1406669402495027
+    }
+   },
+   "total_ms": 58.750930492317785,
+   "max_fps": 17.021007014191188,
+   "realtime_x": 5.673669004730396,
+   "report": null
+  },
+  {
+   "rule_id": "2afe7562",
+   "usecase": "FE-OP-10",
+   "rule": "Vehicle speeding",
+   "clip": "Parking lot",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 165.4,
+   "wall_s": 3.38,
+   "alerts_seen": 1,
+   "objects_per_frame": 19.2,
+   "ms": {
+    "decode": {
+     "mean": 5.817534530812756,
+     "p50": 5.990957957692444,
+     "p95": 6.273500039242208
+    },
+    "detect": {
+     "mean": 56.407084279852185,
+     "p50": 57.363040978088975,
+     "p95": 69.51216701418161
+    },
+    "rule": {
+     "mean": 0.08576948869418591,
+     "p50": 0.08612498641014099,
+     "p95": 0.0964159844443202
+    },
+    "annotate": {
+     "mean": 2.1484759809607836,
+     "p50": 2.137458068318665,
+     "p95": 2.3251669481396675
+    }
+   },
+   "total_ms": 64.45886428031991,
+   "max_fps": 15.513770079025614,
+   "realtime_x": 3.1027540158051226,
+   "report": null
+  },
+  {
+   "rule_id": "58f937b8",
+   "usecase": "FE-OP-10",
+   "rule": "Vehicle speeding \u2013 aisle (car-length scale)",
+   "clip": "highway lane",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 134.9,
+   "wall_s": 1.24,
+   "alerts_seen": 1,
+   "objects_per_frame": 1.6,
+   "ms": {
+    "decode": {
+     "mean": 9.570780861260438,
+     "p50": 9.521416970528662,
+     "p95": 9.789792005904019
+    },
+    "detect": {
+     "mean": 24.37467128900742,
+     "p50": 24.371624924242496,
+     "p95": 27.899542008526623
+    },
+    "rule": {
+     "mean": 0.0258657425917961,
+     "p50": 0.02691592089831829,
+     "p95": 0.03599992487579584
+    },
+    "annotate": {
+     "mean": 1.7803442336756874,
+     "p50": 1.790208974853158,
+     "p95": 1.945875003002584
+    }
+   },
+   "total_ms": 35.751662126535344,
+   "max_fps": 27.970727527596182,
+   "realtime_x": 9.32357584253206,
+   "report": null
+  },
+  {
+   "rule_id": "58f937b8",
+   "usecase": "FE-OP-10",
+   "rule": "Vehicle speeding \u2013 aisle (car-length scale)",
+   "clip": "highway lane",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 142.4,
+   "wall_s": 1.82,
+   "alerts_seen": 1,
+   "objects_per_frame": 1.7,
+   "ms": {
+    "decode": {
+     "mean": 5.911529316824485,
+     "p50": 5.956916022114456,
+     "p95": 6.846667034551501
+    },
+    "detect": {
+     "mean": 25.103523871524537,
+     "p50": 24.108082987368107,
+     "p95": 32.403291086666286
+    },
+    "rule": {
+     "mean": 0.026015091707256247,
+     "p50": 0.027583097107708454,
+     "p95": 0.04000007174909115
+    },
+    "annotate": {
+     "mean": 1.90806206058156,
+     "p50": 1.8429590854793787,
+     "p95": 2.1742500830441713
+    }
+   },
+   "total_ms": 32.949130340637836,
+   "max_fps": 30.349814688937304,
+   "realtime_x": 6.06996293778746,
+   "report": null
+  },
+  {
+   "rule_id": "0a7eec26",
+   "usecase": "FE-OP-01",
+   "rule": "Restricted zone / perimeter intrusion",
+   "clip": "highway lane",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 135.2,
+   "wall_s": 1.34,
+   "alerts_seen": 2,
+   "objects_per_frame": 1.6,
+   "ms": {
+    "decode": {
+     "mean": 9.7095663573041,
+     "p50": 9.648250066675246,
+     "p95": 10.108332964591682
+    },
+    "detect": {
+     "mean": 26.390046385737758,
+     "p50": 24.998958921059966,
+     "p95": 35.47508304473013
+    },
+    "rule": {
+     "mean": 0.01817274217804273,
+     "p50": 0.017874990589916706,
+     "p95": 0.031542032957077026
+    },
+    "annotate": {
+     "mean": 1.8674938603200846,
+     "p50": 1.8383340211585164,
+     "p95": 2.13779101613909
+    }
+   },
+   "total_ms": 37.985279345539986,
+   "max_fps": 26.325987783407317,
+   "realtime_x": 8.775329261135772,
+   "report": null
+  },
+  {
+   "rule_id": "0a7eec26",
+   "usecase": "FE-OP-01",
+   "rule": "Restricted zone / perimeter intrusion",
+   "clip": "highway lane",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 132.1,
+   "wall_s": 1.84,
+   "alerts_seen": 2,
+   "objects_per_frame": 1.7,
+   "ms": {
+    "decode": {
+     "mean": 6.022614369941677,
+     "p50": 6.080624996684492,
+     "p95": 7.069915998727083
+    },
+    "detect": {
+     "mean": 25.254230490548814,
+     "p50": 25.027374969795346,
+     "p95": 30.095874913968146
+    },
+    "rule": {
+     "mean": 0.01623674959657674,
+     "p50": 0.016666017472743988,
+     "p95": 0.020417035557329655
+    },
+    "annotate": {
+     "mean": 1.905536311282281,
+     "p50": 1.8853329820558429,
+     "p95": 2.1568749798461795
+    }
+   },
+   "total_ms": 33.19861792136935,
+   "max_fps": 30.12173586167026,
+   "realtime_x": 6.024347172334052,
+   "report": null
+  },
+  {
+   "rule_id": "e70f1990",
+   "usecase": "FE-OP-14",
+   "rule": "Unauthorised parking / stopped vehicle",
+   "clip": "Parking lot",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 30,
+   "timed_frames": 27,
+   "clip_s": 10.0,
+   "first_frame_ms": 158.5,
+   "wall_s": 2.2,
+   "alerts_seen": 8,
+   "objects_per_frame": 19.0,
+   "ms": {
+    "decode": {
+     "mean": 9.798756334930658,
+     "p50": 9.74620901979506,
+     "p95": 10.407541994936764
+    },
+    "detect": {
+     "mean": 56.26779782620293,
+     "p50": 57.469625025987625,
+     "p95": 66.93874998018146
+    },
+    "rule": {
+     "mean": 0.10558629529205737,
+     "p50": 0.10266597382724285,
+     "p95": 0.12612505815923214
+    },
+    "annotate": {
+     "mean": 2.05395065886141,
+     "p50": 2.0154579542577267,
+     "p95": 2.2255830699577928
+    }
+   },
+   "total_ms": 68.22609111528706,
+   "max_fps": 14.6571492467628,
+   "realtime_x": 4.8857164155876,
+   "report": null
+  },
+  {
+   "rule_id": "e70f1990",
+   "usecase": "FE-OP-14",
+   "rule": "Unauthorised parking / stopped vehicle",
+   "clip": "Parking lot",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 50,
+   "timed_frames": 47,
+   "clip_s": 10.0,
+   "first_frame_ms": 160.0,
+   "wall_s": 3.37,
+   "alerts_seen": 8,
+   "objects_per_frame": 19.2,
+   "ms": {
+    "decode": {
+     "mean": 5.908209132030606,
+     "p50": 6.01241597905755,
+     "p95": 6.665542023256421
+    },
+    "detect": {
+     "mean": 56.3405869092713,
+     "p50": 56.333750020712614,
+     "p95": 67.44904106017202
+    },
+    "rule": {
+     "mean": 0.10405410517086373,
+     "p50": 0.10383292101323605,
+     "p95": 0.11600006837397814
+    },
+    "annotate": {
+     "mean": 2.0734174895357897,
+     "p50": 2.0663749892264605,
+     "p95": 2.3964170832186937
+    }
+   },
+   "total_ms": 64.42626763600856,
+   "max_fps": 15.521619312944473,
+   "realtime_x": 3.1043238625888945,
+   "report": null
+  },
+  {
+   "rule_id": "ff499e0a",
+   "usecase": "FE-OP-20",
+   "rule": "Workforce movement / common paths",
+   "clip": "Dock area",
+   "size": "1280x720",
+   "fps": 3.0,
+   "device": "mps",
+   "frames": 60,
+   "timed_frames": 57,
+   "clip_s": 20.0,
+   "first_frame_ms": 153.7,
+   "wall_s": 4.01,
+   "alerts_seen": 0,
+   "objects_per_frame": 13.9,
+   "ms": {
+    "decode": {
+     "mean": 10.206497104822152,
+     "p50": 10.253874934278429,
+     "p95": 11.154917068779469
+    },
+    "detect": {
+     "mean": 53.028578212354006,
+     "p50": 53.10066696256399,
+     "p95": 62.325584003701806
+    },
+    "rule": {
+     "mean": 0.043378693558144985,
+     "p50": 0.04324992187321186,
+     "p95": 0.051915994845330715
+    },
+    "annotate": {
+     "mean": 1.153326037813697,
+     "p50": 1.1309579713270068,
+     "p95": 1.5920000150799751
+    }
+   },
+   "total_ms": 64.43178004854799,
+   "max_fps": 15.52029137246435,
+   "realtime_x": 5.1734304574881165,
+   "report": {
+    "finish_ms": 12.282249983400106,
+    "pictures_ms": 167.3036670545116
+   }
+  },
+  {
+   "rule_id": "ff499e0a",
+   "usecase": "FE-OP-20",
+   "rule": "Workforce movement / common paths",
+   "clip": "Dock area",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "mps",
+   "frames": 100,
+   "timed_frames": 97,
+   "clip_s": 20.0,
+   "first_frame_ms": 151.2,
+   "wall_s": 6.33,
+   "alerts_seen": 0,
+   "objects_per_frame": 14.7,
+   "ms": {
+    "decode": {
+     "mean": 6.29651370535115,
+     "p50": 6.301833898760378,
+     "p95": 7.696958025917411
+    },
+    "detect": {
+     "mean": 54.3114493250578,
+     "p50": 54.160165949724615,
+     "p95": 66.41850003506988
+    },
+    "rule": {
+     "mean": 0.043631899746653345,
+     "p50": 0.04308309871703386,
+     "p95": 0.05258305463939905
+    },
+    "annotate": {
+     "mean": 1.243538667265441,
+     "p50": 1.1917910305783153,
+     "p95": 1.6667920863255858
+    }
+   },
+   "total_ms": 61.895133597421044,
+   "max_fps": 16.156359020148663,
+   "realtime_x": 3.2312718040297326,
+   "report": {
+    "finish_ms": 19.537750049494207,
+    "pictures_ms": 110.39983399678022
+   }
+  },
+  {
+   "rule_id": "ff499e0a",
+   "usecase": "FE-OP-20",
+   "rule": "Workforce movement / common paths",
+   "clip": "Dock area",
+   "size": "1280x720",
+   "fps": 5.0,
+   "device": "cpu",
+   "frames": 100,
+   "timed_frames": 97,
+   "clip_s": 20.0,
+   "first_frame_ms": 154.8,
+   "wall_s": 10.06,
+   "alerts_seen": 0,
+   "objects_per_frame": 14.7,
+   "ms": {
+    "decode": {
+     "mean": 5.775491831843386,
+     "p50": 5.9229579055681825,
+     "p95": 6.408125045709312
+    },
+    "detect": {
+     "mean": 91.08578391281945,
+     "p50": 89.58095801062882,
+     "p95": 100.6434999871999
+    },
+    "rule": {
+     "mean": 0.04062509000992652,
+     "p50": 0.03987504169344902,
+     "p95": 0.050292001105844975
+    },
+    "annotate": {
+     "mean": 1.1485218473700518,
+     "p50": 1.1312919668853283,
+     "p95": 1.3551670126616955
+    }
+   },
+   "total_ms": 98.05042268204282,
+   "max_fps": 10.19883415742931,
+   "realtime_x": 2.039766831485862,
+   "report": {
+    "finish_ms": 18.382583046332,
+    "pictures_ms": 94.36812496278435
+   }
+  }
+ ],
+ "detect_breakdown": [
+  {
+   "clip": "Restricted-Area-Dock_Worker",
+   "device": "mps",
+   "forward_ms": 15.4,
+   "nms_gpu_ms": 3.3,
+   "nms_cpu_ms": 0.9
+  },
+  {
+   "clip": "Vehicle person proximity",
+   "device": "mps",
+   "forward_ms": 14.0,
+   "nms_gpu_ms": 6.8,
+   "nms_cpu_ms": 0.8
+  },
+  {
+   "clip": "Parking lot",
+   "device": "mps",
+   "forward_ms": 13.2,
+   "nms_gpu_ms": 32.1,
+   "nms_cpu_ms": 1.5
+  },
+  {
+   "clip": "highway lane",
+   "device": "mps",
+   "forward_ms": 19.2,
+   "nms_gpu_ms": 6.9,
+   "nms_cpu_ms": 0.9
+  },
+  {
+   "clip": "Dock area",
+   "device": "mps",
+   "forward_ms": 13.3,
+   "nms_gpu_ms": 24.6,
+   "nms_cpu_ms": 1.1
+  }
+ ]
+}

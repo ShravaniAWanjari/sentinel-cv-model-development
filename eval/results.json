@@ -1,0 +1,1340 @@
+[
+ {
+  "alert_t": 8.33,
+  "message": "Person in Yard east",
+  "frames": 26,
+  "secs": 1.4,
+  "name": "Dock worker walks into yard zone",
+  "usecase": "FE-OP-01",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 3,
+  "expect": [
+   7.3,
+   10.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 8.62,
+  "message": "Person in Yard east",
+  "frames": 44,
+  "secs": 1.9,
+  "name": "Dock worker walks into yard zone",
+  "usecase": "FE-OP-01",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 5,
+  "expect": [
+   7.3,
+   10.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Dock worker never reaches far zone",
+  "usecase": "FE-OP-01",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Dock worker never reaches far zone",
+  "usecase": "FE-OP-01",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 6.0,
+  "message": "Person in Front",
+  "frames": 19,
+  "secs": 0.9,
+  "name": "Five workers walk into front zone at dusk",
+  "usecase": "FE-OP-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": [
+   5.0,
+   10.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 6.21,
+  "message": "Person in Front",
+  "frames": 32,
+  "secs": 1.4,
+  "name": "Five workers walk into front zone at dusk",
+  "usecase": "FE-OP-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": [
+   5.0,
+   10.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.67,
+  "message": "Truck in Road west",
+  "frames": 18,
+  "secs": 0.9,
+  "name": "Truck enters road zone at night (vehicles)",
+  "usecase": "FE-OP-01",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": [
+   4.6,
+   7.6
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.62,
+  "message": "Truck in Road west",
+  "frames": 29,
+  "secs": 1.3,
+  "name": "Truck enters road zone at night (vehicles)",
+  "usecase": "FE-OP-01",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": [
+   4.6,
+   7.6
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, day",
+  "usecase": "FE-OP-01",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, day",
+  "usecase": "FE-OP-01",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, night",
+  "usecase": "FE-OP-01",
+  "clip": "Night-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, night",
+  "usecase": "FE-OP-01",
+  "clip": "Night-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, fog",
+  "usecase": "FE-OP-01",
+  "clip": "Fog-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, fog",
+  "usecase": "FE-OP-01",
+  "clip": "Fog-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, dusk",
+  "usecase": "FE-OP-01",
+  "clip": "Dusk-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, dusk",
+  "usecase": "FE-OP-01",
+  "clip": "Dusk-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, rain at night",
+  "usecase": "FE-OP-01",
+  "clip": "RainNight-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, rain at night",
+  "usecase": "FE-OP-01",
+  "clip": "RainNight-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, sunrise",
+  "usecase": "FE-OP-01",
+  "clip": "Sunrise-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, sunrise",
+  "usecase": "FE-OP-01",
+  "clip": "Sunrise-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 6.0,
+  "message": "Person about 1.3 m from a moving truck",
+  "frames": 19,
+  "secs": 0.9,
+  "name": "Reach stacker passes workers on walkway",
+  "usecase": "FE-OP-09",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": [
+   3.0,
+   8.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.83,
+  "message": "Person about 1.4 m from a moving truck",
+  "frames": 30,
+  "secs": 1.3,
+  "name": "Reach stacker passes workers on walkway",
+  "usecase": "FE-OP-09",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": [
+   3.0,
+   8.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 1.33,
+  "message": "Person about 1.1 m from a moving truck",
+  "frames": 5,
+  "secs": 0.3,
+  "name": "Forklifts near workers",
+  "usecase": "FE-OP-09",
+  "clip": "Near miss.mp4",
+  "fps": 3,
+  "expect": [
+   0.0,
+   8.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 0.83,
+  "message": "Person about 1.5 m from a moving truck",
+  "frames": 5,
+  "secs": 0.3,
+  "name": "Forklifts near workers",
+  "usecase": "FE-OP-09",
+  "clip": "Near miss.mp4",
+  "fps": 5,
+  "expect": [
+   0.0,
+   8.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 3.33,
+  "message": "Person about 2.7 m from a moving truck",
+  "frames": 11,
+  "secs": 0.6,
+  "name": "Forklift and utility truck among workers",
+  "usecase": "FE-OP-09",
+  "clip": "Dock area.mp4",
+  "fps": 3,
+  "expect": [
+   2.5,
+   20.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 1.62,
+  "message": "Person about 2.1 m from a moving truck",
+  "frames": 9,
+  "secs": 0.5,
+  "name": "Forklift and utility truck among workers",
+  "usecase": "FE-OP-09",
+  "clip": "Dock area.mp4",
+  "fps": 5,
+  "expect": [
+   2.5,
+   20.0
+  ],
+  "verdict": "WRONG TIME"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Worker, no vehicles",
+  "usecase": "FE-OP-09",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Worker, no vehicles",
+  "usecase": "FE-OP-09",
+  "clip": "Restricted-Area-Dock_Worker.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.5,
+  "name": "Workers walk past parked trucks",
+  "usecase": "FE-OP-09",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Workers walk past parked trucks",
+  "usecase": "FE-OP-09",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Trucks, no people",
+  "usecase": "FE-OP-09",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Trucks, no people",
+  "usecase": "FE-OP-09",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, day",
+  "usecase": "FE-OP-09",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Empty yard, day",
+  "usecase": "FE-OP-09",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.67,
+  "message": "Truck at 29 km/h in Road (limit 5)",
+  "frames": 15,
+  "secs": 0.8,
+  "name": "Night truck, limit 5 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": [
+   3.5,
+   7.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.42,
+  "message": "Truck at 37 km/h in Road (limit 5)",
+  "frames": 23,
+  "secs": 1.1,
+  "name": "Night truck, limit 5 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": [
+   3.5,
+   7.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Night truck, limit 80 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Night truck, limit 80 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 7.0,
+  "message": "Truck at 13 km/h in Right roadway (limit 3)",
+  "frames": 22,
+  "secs": 1.1,
+  "name": "Reach stacker, limit 3 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": [
+   4.0,
+   9.9
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 7.21,
+  "message": "Truck at 14 km/h in Right roadway (limit 3)",
+  "frames": 37,
+  "secs": 1.6,
+  "name": "Reach stacker, limit 3 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": [
+   4.0,
+   9.9
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Reach stacker, limit 40 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Reach stacker, limit 40 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 31,
+  "secs": 1.7,
+  "name": "Parked cars, limit 5 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "download (2).mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 51,
+  "secs": 2.5,
+  "name": "Parked cars, limit 5 km/h",
+  "usecase": "FE-OP-10",
+  "clip": "download (2).mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Night truck, right way",
+  "usecase": "FE-OP-11",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.2,
+  "name": "Night truck, right way",
+  "usecase": "FE-OP-11",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.0,
+  "message": "Truck going the wrong way in Road (8 m)",
+  "frames": 13,
+  "secs": 0.7,
+  "name": "Night truck, lane set the other way",
+  "usecase": "FE-OP-11",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": [
+   3.5,
+   7.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 3.62,
+  "message": "Truck going the wrong way in Road (6 m)",
+  "frames": 19,
+  "secs": 0.9,
+  "name": "Night truck, lane set the other way",
+  "usecase": "FE-OP-11",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": [
+   3.5,
+   7.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 7.33,
+  "message": "Truck going the wrong way in Right roadway (6 m)",
+  "frames": 23,
+  "secs": 1.1,
+  "name": "Reach stacker drives away, lane set towards camera",
+  "usecase": "FE-OP-11",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": [
+   4.0,
+   9.9
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 7.0,
+  "message": "Truck going the wrong way in Right roadway (5 m)",
+  "frames": 36,
+  "secs": 1.5,
+  "name": "Reach stacker drives away, lane set towards camera",
+  "usecase": "FE-OP-11",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": [
+   4.0,
+   9.9
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Reach stacker drives away, lane set away",
+  "usecase": "FE-OP-11",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Reach stacker drives away, lane set away",
+  "usecase": "FE-OP-11",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 31,
+  "secs": 1.7,
+  "name": "Parked cars",
+  "usecase": "FE-OP-11",
+  "clip": "download (2).mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 51,
+  "secs": 2.5,
+  "name": "Parked cars",
+  "usecase": "FE-OP-11",
+  "clip": "download (2).mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.0,
+  "message": "Car stopped in No parking for 5 s",
+  "frames": 16,
+  "secs": 0.8,
+  "name": "Parked rows in a no-parking zone, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 3,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.21,
+  "message": "Car stopped in No parking for 5 s",
+  "frames": 27,
+  "secs": 1.2,
+  "name": "Parked rows in a no-parking zone, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 5,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Aisle with a moving and a spinning car, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.3,
+  "name": "Aisle with a moving and a spinning car, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Moving traffic on a road, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Moving traffic on a road, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.0,
+  "message": "Truck stopped in Lorry bay for 5 s",
+  "frames": 16,
+  "secs": 0.8,
+  "name": "Parked lorries beside walkway, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.21,
+  "message": "Truck stopped in Lorry bay for 5 s",
+  "frames": 27,
+  "secs": 1.2,
+  "name": "Parked lorries beside walkway, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.0,
+  "message": "Car stopped in Car park for 5 s",
+  "frames": 16,
+  "secs": 0.9,
+  "name": "Ferry car park, parked cars, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "download (2).mp4",
+  "fps": 3,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.0,
+  "message": "Car stopped in Car park for 5 s",
+  "frames": 26,
+  "secs": 1.3,
+  "name": "Ferry car park, parked cars, 5 s",
+  "usecase": "FE-OP-14",
+  "clip": "download (2).mp4",
+  "fps": 5,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Reach stacker driving on quay, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Reach stacker driving on quay, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "Vehicle person proximity.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Night truck driving past, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Night truck driving past, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "NIght-trucks-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Empty yard, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.2,
+  "name": "Empty yard, 3 s",
+  "usecase": "FE-OP-14",
+  "clip": "Day-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.0,
+  "message": "Person walking outside the walkways",
+  "frames": 13,
+  "secs": 0.7,
+  "name": "Two people walk across the bays, off the walkway",
+  "usecase": "FE-PS-18",
+  "clip": "gemini_generated_video_c33d4b81.mp4",
+  "fps": 3,
+  "expect": [
+   3.0,
+   5.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 3.42,
+  "message": "Person walking outside the walkways",
+  "frames": 18,
+  "secs": 0.9,
+  "name": "Two people walk across the bays, off the walkway",
+  "usecase": "FE-PS-18",
+  "clip": "gemini_generated_video_c33d4b81.mp4",
+  "fps": 5,
+  "expect": [
+   3.0,
+   5.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 0.67,
+  "message": "Person in lift zone Pallet lift while equipment works there",
+  "frames": 3,
+  "secs": 0.3,
+  "name": "Worker beside the hanging pallet while the forklift lifts",
+  "usecase": "FE-OP-03",
+  "clip": "gemini_generated_video_3ad5f25a.mp4",
+  "fps": 3,
+  "expect": [
+   0.2,
+   1.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 0.62,
+  "message": "Person in lift zone Pallet lift while equipment works there",
+  "frames": 4,
+  "secs": 0.3,
+  "name": "Worker beside the hanging pallet while the forklift lifts",
+  "usecase": "FE-OP-03",
+  "clip": "gemini_generated_video_3ad5f25a.mp4",
+  "fps": 5,
+  "expect": [
+   0.2,
+   1.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.33,
+  "message": "Person crossed Gate line (A\u2192B)",
+  "frames": 14,
+  "secs": 0.7,
+  "name": "Dusk workers cross the gate line walking in",
+  "usecase": "FE-SC-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": [
+   4.0,
+   5.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.0,
+  "message": "Person crossed Gate line (A\u2192B)",
+  "frames": 21,
+  "secs": 1.0,
+  "name": "Dusk workers cross the gate line walking in",
+  "usecase": "FE-SC-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": [
+   4.0,
+   5.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Dusk workers walk in; only walking out alerts",
+  "usecase": "FE-SC-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.1,
+  "name": "Dusk workers walk in; only walking out alerts",
+  "usecase": "FE-SC-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 6.0,
+  "message": "Car going the wrong way in Near lanes (7 m)",
+  "frames": 19,
+  "secs": 0.9,
+  "name": "Car and loader drive against the set direction (lane set the other way)",
+  "usecase": "FE-OP-11",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 3,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 5.62,
+  "message": "Car going the wrong way in Near lanes (6 m)",
+  "frames": 29,
+  "secs": 1.3,
+  "name": "Car and loader drive against the set direction (lane set the other way)",
+  "usecase": "FE-OP-11",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 5,
+  "expect": [
+   4.5,
+   6.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.4,
+  "name": "Car and loader drive the allowed way",
+  "usecase": "FE-OP-11",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.42,
+  "message": "Car going the wrong way in Near lanes (7 m)",
+  "frames": 23,
+  "secs": 1.1,
+  "name": "Car and loader drive the allowed way",
+  "usecase": "FE-OP-11",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_d8900dc0.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "FALSE ALERT"
+ },
+ {
+  "alert_t": 1.67,
+  "message": "Person using a phone (phone 0.57)",
+  "frames": 6,
+  "secs": 0.4,
+  "name": "Person sitting in the rain using a phone",
+  "usecase": "FE-PS-10",
+  "clip": "gemini_generated_video_01f5eab0.mp4",
+  "fps": 3,
+  "expect": [
+   1.0,
+   2.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 2.0,
+  "message": "Person using a phone (phone 0.56)",
+  "frames": 11,
+  "secs": 0.6,
+  "name": "Person sitting in the rain using a phone",
+  "usecase": "FE-PS-10",
+  "clip": "gemini_generated_video_01f5eab0.mp4",
+  "fps": 5,
+  "expect": [
+   1.0,
+   2.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 60,
+  "secs": 2.7,
+  "name": "Dock workers, no phones",
+  "usecase": "FE-PS-10",
+  "clip": "Dock area.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 100,
+  "secs": 4.1,
+  "name": "Dock workers, no phones",
+  "usecase": "FE-PS-10",
+  "clip": "Dock area.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 8.0,
+  "message": "Person in dangerous-goods zone DG stack + margin",
+  "frames": 25,
+  "secs": 1.2,
+  "name": "Walker enters the margin round the DG stack",
+  "usecase": "FE-OP-27",
+  "clip": "gemini_generated_video_c33d4b81.mp4",
+  "fps": 3,
+  "expect": [
+   7.0,
+   8.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 8.21,
+  "message": "Person in dangerous-goods zone DG stack + margin",
+  "frames": 42,
+  "secs": 1.8,
+  "name": "Walker enters the margin round the DG stack",
+  "usecase": "FE-OP-27",
+  "clip": "gemini_generated_video_c33d4b81.mp4",
+  "fps": 5,
+  "expect": [
+   7.0,
+   8.5
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.67,
+  "message": "Car crossed Stop line without stopping (still 0.3 s of 1 s)",
+  "frames": 15,
+  "secs": 0.8,
+  "name": "Car drives through the exit stop line without stopping",
+  "usecase": "FE-OP-46",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 3,
+  "expect": [
+   4.2,
+   5.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.62,
+  "message": "Car crossed Stop line without stopping (still 0.4 s of 1 s)",
+  "frames": 24,
+  "secs": 1.1,
+  "name": "Car drives through the exit stop line without stopping",
+  "usecase": "FE-OP-46",
+  "clip": "archive/test-site-2026-12-28/clips/gemini_generated_video_44d6bf47.mp4",
+  "fps": 5,
+  "expect": [
+   4.2,
+   5.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 2.33,
+  "message": "Person without helmet",
+  "frames": 8,
+  "secs": 0.7,
+  "name": "Helmetless worker and suited visitor",
+  "usecase": "FE-PS-01",
+  "clip": "gemini_generated_video_3ad5f25a.mp4",
+  "fps": 3,
+  "expect": [
+   2.0,
+   3.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 2.83,
+  "message": "Person without vest",
+  "frames": 15,
+  "secs": 1.1,
+  "name": "Helmetless worker and suited visitor",
+  "usecase": "FE-PS-01",
+  "clip": "gemini_generated_video_3ad5f25a.mp4",
+  "fps": 5,
+  "expect": [
+   2.0,
+   3.2
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 4.33,
+  "message": "Person without helmet",
+  "frames": 14,
+  "secs": 1.0,
+  "name": "Dusk workers in beanies and a hood",
+  "usecase": "FE-PS-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 3,
+  "expect": [
+   1.5,
+   5.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 3.83,
+  "message": "Person without helmet",
+  "frames": 20,
+  "secs": 1.3,
+  "name": "Dusk workers in beanies and a hood",
+  "usecase": "FE-PS-01",
+  "clip": "Dusk-Five-workers.mp4",
+  "fps": 5,
+  "expect": [
+   1.5,
+   5.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 60,
+  "secs": 3.7,
+  "name": "Dock workers all in helmets and vests",
+  "usecase": "FE-PS-01",
+  "clip": "Dock area.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 100,
+  "secs": 5.8,
+  "name": "Dock workers all in helmets and vests",
+  "usecase": "FE-PS-01",
+  "clip": "Dock area.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 1.33,
+  "message": "Fire detected",
+  "frames": 5,
+  "secs": 0.4,
+  "name": "Fire on the quay at night",
+  "usecase": "FE-PV-01",
+  "clip": "Fire alert.mp4",
+  "fps": 3,
+  "expect": [
+   1.0,
+   2.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": 1.4,
+  "message": "Fire detected",
+  "frames": 8,
+  "secs": 0.5,
+  "name": "Fire on the quay at night",
+  "usecase": "FE-PV-01",
+  "clip": "Fire alert.mp4",
+  "fps": 5,
+  "expect": [
+   1.0,
+   2.0
+  ],
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 30,
+  "secs": 1.6,
+  "name": "Night quay, no fire",
+  "usecase": "FE-PV-01",
+  "clip": "Night-NoPeople.mp4",
+  "fps": 3,
+  "expect": null,
+  "verdict": "pass"
+ },
+ {
+  "alert_t": null,
+  "message": "",
+  "frames": 50,
+  "secs": 2.5,
+  "name": "Night quay, no fire",
+  "usecase": "FE-PV-01",
+  "clip": "Night-NoPeople.mp4",
+  "fps": 5,
+  "expect": null,
+  "verdict": "pass"
+ }
+]

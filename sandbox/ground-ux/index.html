@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ground setup – prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1b2333; --mut:#6b7280; --line:#e5e7eb; --bg:#f4f5f8; --pri:#1f3a68; --acc:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--pri); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:14px; }
+  header b { font-size:16px; } header span { opacity:.75; }
+  .tag { background:#fbbf24; color:#422006 !important; opacity:1 !important; font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; padding:16px 20px; max-width:1500px; margin:auto; }
+  @media (max-width:1100px) { main { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .scenes { display:flex; gap:8px; margin-bottom:10px; overflow-x:auto; }
+  .scenes button { border:2px solid transparent; padding:0; background:none; border-radius:6px; cursor:pointer; flex:0 0 auto; text-align:left; }
+  .scenes img { width:110px; height:62px; object-fit:cover; border-radius:4px; display:block; }
+  .scenes small { display:block; font-size:11px; color:var(--mut); padding:2px; }
+  .scenes button.on { border-color:var(--acc); }
+  .stage { position:relative; }
+  canvas { width:100%; display:block; border-radius:6px; background:#111; touch-action:none; }
+  .readout { position:absolute; left:10px; bottom:10px; background:rgba(15,23,42,.82); color:#fff; padding:4px 9px; border-radius:5px; font-size:12px; pointer-events:none; }
+  .under { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  .status { border-radius:10px; padding:14px; }
+  .status.good { background:#dcfce7; } .status.fair { background:#fef3c7; } .status.poor { background:#fee2e2; } .status.none { background:#f1f5f9; }
+  .status .big { font-size:18px; font-weight:700; }
+  .status p { margin:4px 0 0; font-size:13px; }
+  .check { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .check .m { font-size:20px; font-weight:700; }
+  h3 { font-size:12px; margin:16px 0 6px; color:var(--mut); text-transform:uppercase; letter-spacing:.05em; }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .chip { border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:8px; cursor:pointer; font:inherit; font-size:13px; color:inherit; text-align:left; }
+  .chip:hover { border-color:#93c5fd; } .chip.on { border-color:var(--acc); background:#eff6ff; }
+  .chip small { color:var(--mut); display:block; font-size:11px; }
+  .how { margin-top:8px; font-size:12px; color:#1e3a8a; background:#eff6ff; border-radius:6px; padding:7px 10px; }
+  button.btn { height:34px; padding:0 14px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font:inherit; }
+  button.btn:hover { background:#f1f5f9; } button.btn.on { background:#dbeafe; border-color:var(--acc); }
+  button.btn:disabled { opacity:.45; cursor:default; }
+  button.btn.pri { background:var(--pri); color:#fff; border-color:var(--pri); width:100%; margin-top:14px; height:40px; font-weight:600; }
+  button.link { border:none; background:none; color:var(--acc); cursor:pointer; font:inherit; font-size:12px; padding:0; }
+  button.link:disabled { color:var(--mut); opacity:.5; cursor:default; }
+  details { margin-top:14px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; color:var(--mut); font-size:13px; }
+  .adv { display:flex; flex-direction:column; gap:10px; margin-top:10px; font-size:13px; }
+  .adv .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .adv .chip { padding:4px 8px; }
+  .adv input[type=range] { width:120px; }
+  .adv .v { width:42px; color:var(--mut); font-variant-numeric:tabular-nums; }
+  .mut { color:var(--mut); } .small { font-size:12px; }
+</style>
+</head>
+<body>
+<header><b>Ground setup</b><span>How big things are in this camera's picture</span><span class="tag">PROTOTYPE · throwaway</span></header>
+<main>
+  <section class="card">
+    <div class="scenes" id="scenes"></div>
+    <div class="stage">
+      <canvas id="cv"></canvas>
+      <div class="readout" id="readout" hidden></div>
+    </div>
+    <div class="under">
+      <button class="btn" id="t-undo" disabled title="Undo (⌘Z)">↶ Undo</button>
+      <span class="mut small">Point at a mark to remove it with its ✕. Drag its dots to fix it.</span>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div id="status"></div>
+    <h3>Trace one thing you know</h3>
+    <div class="chips" id="chips"></div>
+    <div class="how" id="how" hidden></div>
+    <button class="btn pri" id="save">Save</button>
+    <p class="mut small" id="saved"></p>
+
+    <details id="adv">
+      <summary>Advanced</summary>
+      <div class="adv">
+        <div><b>Where is the camera?</b> <span class="mut small">Only used when there is nothing to trace.</span>
+          <div class="row" id="mounts" style="margin-top:4px"></div></div>
+        <div class="row"><b>Tilt</b> <input type="range" id="a-tilt" min="-30" max="30" step="0.5" value="0"><span class="v" id="v-tilt">0.0°</span></div>
+        <div class="row"><b>Level</b> <input type="range" id="a-level" min="-15" max="15" step="0.5" value="0"><span class="v" id="v-level">0.0°</span>
+          <button class="link" id="a-reset" disabled>Reset</button></div>
+        <div class="mut small" id="cam"></div>
+        <div class="row"><button class="link" id="restore-people">↺ Bring back the spotted people</button>
+          <button class="link" id="clear-all">🗑 Clear all marks</button></div>
+      </div>
+    </details>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Box review</title>
+<style>
+  :root { --bg:#f4f4f1; --fg:#1d1d1b; --mute:#6b6b66; --line:#dddcd5; --card:#fff; --accent:#1f5fbf;
+          --ok:#1e9e55; --bad:#d93025; --dup:#a03ad6; --miss:#e08600; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:14px/1.4 -apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--fg);
+         display:flex; flex-direction:column; }
+  button, select, input { font:inherit; color:inherit; }
+  select { padding:5px 8px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+  button { padding:6px 12px; border:1px solid var(--line); border-radius:7px; background:#fff; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:#b5b4ab; }
+  button:disabled { opacity:.45; cursor:default; }
+  kbd { display:inline-block; min-width:20px; text-align:center; padding:0 5px; border:1px solid var(--line);
+        border-bottom-width:2px; border-radius:4px; background:#fafafa; font:12px/18px ui-monospace, Menlo, monospace; color:var(--mute); }
+  .mute { color:var(--mute); }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* top bar */
+  .bar { display:flex; align-items:center; gap:10px; padding:8px 16px; background:var(--card); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .bar h1 { font-size:15px; margin:0 8px 0 0; }
+  .field { display:flex; align-items:center; gap:6px; }
+  .field > span { color:var(--mute); font-size:13px; }
+  .grow { flex:1; }
+  .prog { display:flex; align-items:center; gap:8px; min-width:260px; }
+  .prog .track { flex:1; height:8px; background:#ecebe5; border-radius:4px; overflow:hidden; }
+  .prog .fill { height:100%; background:var(--ok); width:0; transition:width .2s; }
+  #saved { font-size:12px; min-width:52px; text-align:right; }
+
+  /* tabs */
+  .tabs { display:flex; gap:4px; padding:8px 16px 0; align-items:flex-end; flex-wrap:wrap; }
+  .tab { border:1px solid var(--line); border-bottom:none; border-radius:8px 8px 0 0; background:#ecebe5; padding:6px 12px; }
+  .tabs { flex-wrap:nowrap; overflow-x:auto; }
+  .tab.on { background:var(--card); font-weight:600; }
+  .tab .c { font-weight:400; color:var(--mute); margin-left:6px; font-size:12px; }
+  .tabs .opts { margin-left:auto; display:flex; gap:10px; align-items:center; padding-bottom:6px; }
+  .hint { margin:0 16px; padding:8px 12px; background:var(--card); border:1px solid var(--line); border-radius:0 8px 8px 8px; color:var(--mute); }
+
+  /* main */
+  main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:12px; padding:10px 16px 12px; }
+  .left { display:flex; flex-direction:column; min-height:0; min-width:0; gap:8px; }
+  #cv { position:absolute; }
+  button { white-space:nowrap; }
+  #stage { flex:1; min-height:0; background:#151515; border-radius:10px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  #cv { cursor:pointer; display:block; }
+  #done { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:10px; color:#ddd; font-size:16px; }
+  .nav { display:flex; align-items:center; gap:8px; justify-content:center; }
+  .nav .pos { min-width:150px; text-align:center; }
+  .nav input { width:64px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; text-align:center; }
+
+  aside { display:flex; flex-direction:column; gap:10px; overflow:auto; min-height:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .card h3 { margin:0 0 8px; font-size:12px; color:var(--mute); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  #zoom { width:100%; aspect-ratio:1; background:#151515; border-radius:8px; display:block; }
+  #what { margin-top:8px; }
+  #what .big { font-size:15px; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; color:#fff; vertical-align:1px; }
+  .act { display:flex; flex-direction:column; gap:6px; }
+  .act button { display:flex; align-items:center; gap:10px; text-align:left; padding:9px 12px; border-width:2px; }
+  .act button kbd { flex:none; }
+  .act button, .boxes button { white-space:normal; }
+  .act button.ok:hover, .act button.ok.on { border-color:var(--ok); } .act button.ok.on { background:#e9f6ee; }
+  .act button.bad:hover, .act button.bad.on { border-color:var(--bad); } .act button.bad.on { background:#fdecea; }
+  .act button.dup:hover, .act button.dup.on { border-color:var(--dup); } .act button.dup.on { background:#f5ebfb; }
+  .act button.miss:hover, .act button.miss.on { border-color:var(--miss); } .act button.miss.on { background:#fdf3e2; }
+  .act .row { display:flex; gap:6px; } .act .row button { flex:1; justify-content:center; border-width:1px; padding:6px; }
+  .boxes { display:flex; flex-direction:column; gap:3px; max-height:180px; overflow:auto; }
+  .boxes button { text-align:left; padding:4px 8px; display:flex; gap:8px; align-items:center; border-color:transparent; }
+  .boxes button.on { border-color:#ffd400; background:#fffbe0; }
+  .sw { width:12px; height:12px; border-radius:3px; flex:none; border:2px solid; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { padding:4px; text-align:right; border-bottom:1px solid #f0efea; font-variant-numeric:tabular-nums; }
+  td:first-child, th:first-child { text-align:left; } th { font-weight:500; color:var(--mute); font-size:12px; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  details summary { cursor:pointer; color:var(--mute); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .legend { display:grid; grid-template-columns:auto 1fr; gap:4px 8px; margin-top:8px; font-size:13px; align-items:center; }
+
+  @media (max-width:1150px) {
+    main { grid-template-columns:minmax(0,1fr) 270px; gap:10px; padding:8px 10px 10px; }
+    .bar, .tabs { padding-left:10px; padding-right:10px; } .hint { margin:0 10px; }
+    .prog { min-width:160px; } .tab .c { display:block; margin:0; }
+    .act button { padding:7px 9px; }
+  }
+  #help { position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:9; }
+  #help .card { width:560px; max-width:92vw; padding:18px 22px; }
+  #help h2 { margin:0 0 10px; font-size:17px; }
+  #help .keys { display:grid; grid-template-columns:110px 1fr; gap:6px 12px; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>Box review</h1>
+  <label class="field"><span>Data set</span><select id="set"></select></label>
+  <label class="field"><span>Model</span><select id="model"></select></label>
+  <label class="field"><span>Objects</span><select id="group"></select></label>
+  <label class="field"><span>Marks by</span><select id="who"><option value="you">you</option><option value="claude">Claude</option></select></label>
+  <label class="field"><span>Order</span><select id="sort"><option value="img">picture by picture</option><option value="conf">most confident first</option><option value="small">smallest first</option></select></label>
+  <span class="grow"></span>
+  <div class="prog" title="Boxes you have marked in this list">
+    <span class="mute num" id="progText"></span><div class="track"><div class="fill" id="progFill"></div></div>
+  </div>
+  <span id="saved" class="mute"></span>
+  <a href="/pool" style="margin-left:auto;margin-right:8px;color:#2563eb">Checked items &amp; missed objects →</a>
+  <button id="helpBtn" title="How to use (?)">? Help</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="hint" id="hint"></div>
+
+<main>
+  <div class="left">
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div id="done"><div id="doneText"></div><button id="restart">Back to the first box</button></div>
+    </div>
+    <div class="nav">
+      <button id="prev" title="Previous (←)">← Previous</button>
+      <span class="pos num"><input id="jump" type="number" min="1" title="Go to number"> <span id="of" class="mute"></span></span>
+      <button id="next" title="Next (→)">Next →</button>
+      <button id="nextTodo" title="Next box you have not marked (N)">Next unmarked</button>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <canvas id="zoom" width="320" height="320"></canvas>
+      <div id="what"></div>
+    </div>
+    <div class="card" id="actCard"><h3 id="actTitle">Your decision</h3><div class="act" id="act"></div></div>
+    <div class="card" id="boxCard"><h3>Boxes in this picture</h3><div class="boxes" id="boxes"></div></div>
+    <div class="card"><h3>Scores</h3><table id="scores"></table><div class="mute" style="font-size:12px;margin-top:6px">Before → after your marks. Unmarked boxes keep the automatic result.</div></div>
+    <div class="card"><details><summary>What the colours mean</summary><div class="legend" id="legend"></div></details></div>
+  </aside>
+</main>
+
+<div id="help"><div class="card">
+  <h2>How to use</h2>
+  <p class="mute" style="margin-top:0">The computer has compared each model's boxes with the human labels. You check the cases it could not settle: boxes with no label under them (often the labels are just incomplete) and labels the model missed (sometimes the label is wrong).</p>
+  <div class="keys">
+    <span><kbd>→</kbd> <kbd>←</kbd></span><span>next / previous box</span>
+    <span><kbd>N</kbd></span><span>next box you have not marked</span>
+    <span><kbd>C</kbd></span><span>the box is on a real object (correct)</span>
+    <span><kbd>F</kbd></span><span>false detection: nothing of that kind there</span>
+    <span><kbd>D</kbd></span><span>duplicate: another box already covers this object</span>
+    <span><kbd>M</kbd></span><span>missed label: the model really missed it</span>
+    <span><kbd>B</kbd></span><span>bad label: nothing there, wrong class, or too unclear to count</span>
+    <span><kbd>Z</kbd></span><span>undo the last mark</span>
+    <span><kbd>0</kbd></span><span>clear the mark on this box</span>
+    <span><kbd>H</kbd></span><span>hide the other boxes</span>
+    <span><kbd>Tab</kbd></span><span>next box in this picture (in "Whole pictures")</span>
+    <span>click</span><span>select any box in the picture</span>
+  </div>
+  <p class="mute">Marks save straight away and you can leave and come back: the page remembers where you were.</p>
+  <div style="text-align:right"><button id="helpClose">Got it</button></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SETS = { forklift:'Forklift set', coco:'COCO photos', mot:'MOT17 street' };
+const MODELS = { 'rfdetr-small':'RF-DETR Small (512)', 'rfdetr-small@640':'RF-DETR Small 640', 'rfdetr-small@768':'RF-DETR Small 768',
+                 'yolo11s':'YOLO11s', 'yolo26s':'YOLO26s', 'yolo26m':'YOLO26m' };
+const COL = { found:'#2ecc71', missed:'#ff9f1a', ignore:'#9a9a9a', hit:'#3d8bfd', false:'#ff3b30', duplicate:'#d63aff', 'on ignore':'#9a9a9a' };
+const STATUS = { found:'label, found', missed:'label, missed', ignore:'ignore area', hit:'box, matches a label',
+                 false:'box, no label under it', duplicate:'box, second on one object', 'on ignore':'box on ignore area' };
+const QUEUES = {
+  false:  { name:'Boxes with no label', hint:'Each box here has no human label under it. Is it on a real object the labels left out (<kbd>C</kbd>), on nothing (<kbd>F</kbd>), or a second box on an object that already has one (<kbd>D</kbd>)?' },
+  missed: { name:'Missed labels', hint:'The model put no box on these labelled objects. Is it a real miss (<kbd>M</kbd>), or is the label itself wrong or too unclear to count (<kbd>B</kbd>)?' },
+  dets:   { name:'All boxes', hint:'Every box the model drew, matched ones included. Mark any that are wrong (<kbd>F</kbd> / <kbd>D</kbd>); <kbd>C</kbd> confirms a box.' },
+  images: { name:'Whole pictures', hint:'Go picture by picture. Click a box (or press <kbd>Tab</kbd>) to select it, then mark it.' },
+};
+let NAMES = [], D = null, V = {}, V2 = {}, Q = [], qi = 0, queue = 'false', img = new Image(), imgIdx = -1, hideOthers = false,
+    sel = null, pending = {}, saveT = null, undo = [], view = { s:1 };
+const cv = $('cv'), cx = cv.getContext('2d'), zc = $('zoom'), zx = zc.getContext('2d');
+const curName = () => `${$('set').value}__${$('model').value}`;
+const key = (i, kind, k) => `${D.images[i].id}|${kind}|${k}`;
+const store = (k, v) => v === undefined ? JSON.parse(localStorage.getItem('review:' + k) || 'null') : localStorage.setItem('review:' + k, JSON.stringify(v));
+
+// ------------------------------------------------------------------------------------------------- loading
+async function init() {
+  NAMES = await (await fetch('/api/list')).json();
+  const sets = [...new Set(NAMES.map(n => n.split('__')[0]))].sort((a, b) => Object.keys(SETS).indexOf(a) - Object.keys(SETS).indexOf(b));
+  $('set').innerHTML = sets.map(s => `<option value="${s}">${SETS[s] || s}</option>`).join('');
+  const last = store('last') || {};
+  $('set').value = sets.includes(last.set) ? last.set : sets[0];
+  fillModels(last.model);
+  queue = last.queue || 'false'; $('sort').value = last.sort || 'img'; $('who').value = last.who || 'you';
+  $('legend').innerHTML = Object.entries(STATUS).map(([k, v]) => `<i class="sw" style="border-color:${COL[k]}"></i><span>${v}</span>`).join('');
+  if (!store('seenHelp')) { showHelp(true); store('seenHelp', true); }
+  await loadSet(last.group);
+}
+function fillModels(want) {
+  const ms = NAMES.filter(n => n.startsWith($('set').value + '__')).map(n => n.split('__')[1])
+                  .sort((a, b) => Object.keys(MODELS).indexOf(a) - Object.keys(MODELS).indexOf(b));
+  $('model').innerHTML = ms.map(m => `<option value="${m}">${MODELS[m] || m}</option>`).join('');
+  $('model').value = ms.includes(want) ? want : ms[0];
+}
+async function loadSet(wantGroup) {
+  flush();
+  $('saved').textContent = 'loading…';
+  const n = curName();
+  const who = $('who').value, other = who === 'you' ? 'claude' : 'you';
+  [D, V, V2] = await Promise.all([fetch('/api/data?name=' + encodeURIComponent(n)).then(r => r.json()),
+                                  fetch(`/api/verdicts?name=${encodeURIComponent(n)}&who=${who}`).then(r => r.json()),
+                                  fetch(`/api/verdicts?name=${encodeURIComponent(n)}&who=${other}`).then(r => r.json())]);
+  $('saved').textContent = '';
+  $('group').innerHTML = '<option value="">all</option>' + D.groups.map(g => `<option>${g}</option>`).join('');
+  $('group').value = D.groups.includes(wantGroup) ? wantGroup : '';
+  undo = []; imgIdx = -1; build(true);
+}
+function remember() {
+  store('last', { set:$('set').value, model:$('model').value, group:$('group').value, queue, sort:$('sort').value, who:$('who').value });
+  if (Q[qi]) store('pos:' + listId(), Q[qi].id);
+}
+const listId = () => `${curName()}|${queue}|${$('group').value}|${$('sort').value}|${$('who').value}`;
+
+// ------------------------------------------------------------------------------------------------- lists
+function entries(q) {
+  const g = $('group').value, out = [];
+  D.images.forEach((im, i) => {
+    if (q === 'images') {
+      if (!g || im.gt.some(x => x.group === g) || im.dets.some(x => x.group === g))
+        out.push({ i, kind:'i', k:-1, conf:Math.max(0, ...im.dets.map(d => d.score)), area:0 });
+    } else if (q === 'missed') {
+      im.gt.forEach((x, k) => { if (x.status === 'missed' && (!g || x.group === g)) out.push({ i, kind:'g', k, conf:0, area:area(x.box) }); });
+    } else {
+      im.dets.forEach((x, k) => {
+        if (x.status === 'on ignore' || (g && x.group !== g)) return;
+        if (q === 'false' && x.status !== 'false' && x.status !== 'duplicate') return;
+        out.push({ i, kind:'d', k, conf:x.score, area:area(x.box) });
+      });
+    }
+  });
+  out.forEach(e => e.id = e.kind === 'i' ? `${D.images[e.i].id}|i` : key(e.i, e.kind, e.k));
+  return out;
+}
+const area = b => (b[2] - b[0]) * (b[3] - b[1]);
+function build(restore) {
+  Q = entries(queue);
+  const s = $('sort').value;
+  if (s === 'conf') Q.sort((a, b) => b.conf - a.conf);
+  if (s === 'small') Q.sort((a, b) => a.area - b.area);
+  qi = 0;
+  if (restore) { const id = store('pos:' + listId()); const j = Q.findIndex(e => e.id === id); if (j >= 0) qi = j; }
+  tabs(); show();
+}
+function tabs() {
+  $('tabs').innerHTML = Object.entries(QUEUES).map(([q, v]) => {
+    let c = '';
+    if (q !== 'images') { const e = entries(q), left = e.filter(x => !(x.id in V)).length; c = `${e.length}${left < e.length ? ` · ${left} left` : ''}`; }
+    return `<button class="tab ${q === queue ? 'on' : ''}" data-q="${q}">${v.name}<span class="c">${c}</span></button>`;
+  }).join('') + `<span class="opts"></span>`;
+  $('tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => { queue = b.dataset.q; build(true); remember(); });
+  $('hint').innerHTML = QUEUES[queue].hint;
+  progress();
+}
+function progress() {
+  if (queue === 'images' || !Q.length) { $('progText').textContent = queue === 'images' ? '' : 'nothing in this list'; $('progFill').style.width = '0'; return; }
+  const done = Q.filter(e => e.id in V).length;
+  $('progText').textContent = `${done} of ${Q.length} marked`;
+  $('progFill').style.width = (100 * done / Q.length) + '%';
+}
+
+// ------------------------------------------------------------------------------------------------- showing
+function show() {
+  $('done').style.display = 'none';
+  $('of').textContent = Q.length ? `of ${Q.length}` : '';
+  $('prev').disabled = qi <= 0; $('next').disabled = qi >= Q.length - 1;
+  if (!Q.length) { cv.style.display = 'none'; $('done').style.display = 'flex'; $('restart').style.display = 'none';
+                   $('doneText').textContent = 'Nothing to check in this list.'; side(); return; }
+  cv.style.display = 'block';
+  qi = Math.max(0, Math.min(qi, Q.length - 1));
+  $('jump').value = qi + 1;
+  const e = Q[qi];
+  if (e.kind !== 'i') sel = { kind:e.kind, k:e.k };
+  else if (e.i !== imgIdx) sel = null;
+  if (e.i !== imgIdx) {
+    imgIdx = e.i;
+    const name = curName(), want = e.i;
+    img = new Image();
+    img.onload = () => { if (imgIdx === want) draw(); };
+    img.src = `/img?name=${encodeURIComponent(name)}&i=${e.i}`;
+    for (const nx of Q.slice(qi + 1, qi + 8).filter(x => x.i !== e.i).slice(0, 2)) new Image().src = `/img?name=${encodeURIComponent(name)}&i=${nx.i}`;
+  } else draw();
+  remember();
+}
+const boxOf = s => s.kind === 'g' ? D.images[imgIdx].gt[s.k] : D.images[imgIdx].dets[s.k];
+
+function draw() {
+  if (!img.complete || !img.naturalWidth) return;
+  const W = img.naturalWidth, H = img.naturalHeight, st = $('stage');
+  const s = Math.min((st.clientWidth - 16) / W, (st.clientHeight - 16) / H, 4);   // fit the stage, small pictures enlarged
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+  cv.width = Math.round(W * s * dpr); cv.height = Math.round(H * s * dpr);
+  view.s = s * dpr;
+  cx.setTransform(view.s, 0, 0, view.s, 0, 0);
+  cx.imageSmoothingEnabled = s < 1.5;
+  cx.drawImage(img, 0, 0);
+  const im = D.images[imgIdx], g = $('group').value, lw = 2 * dpr / view.s;
+  const rect = (b, col, w, dash) => { cx.setLineDash(dash || []); cx.strokeStyle = col; cx.lineWidth = w; cx.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); cx.setLineDash([]); };
+  if (!(hideOthers && sel)) {
+    im.gt.forEach(x => { if (!g || x.group === g) rect(x.box, COL[x.status], lw, x.status === 'missed' ? [lw * 4, lw * 3] : x.status === 'ignore' ? [lw, lw * 3] : null); });
+    im.dets.forEach(x => { if (!g || x.group === g) rect(x.box, COL[x.status], lw); });
+  } else rect(boxOf(sel).box, COL[boxOf(sel).status], lw);
+  drawZoom();
+  if (sel) {                                         // dim everything but the box being checked
+    const b = boxOf(sel).box, p = 6 * lw;
+    cx.fillStyle = 'rgba(0,0,0,0.38)';
+    cx.beginPath(); cx.rect(0, 0, W, H); cx.rect(b[0] - p, b[1] - p, b[2] - b[0] + 2 * p, b[3] - b[1] + 2 * p); cx.fill('evenodd');
+    rect([b[0] - p, b[1] - p, b[2] + p, b[3] + p], '#ffd400', lw * 1.5);
+  }
+  side();
+}
+function drawZoom() {
+  zx.fillStyle = '#151515'; zx.fillRect(0, 0, 320, 320);
+  const b = sel ? boxOf(sel).box : [0, 0, img.naturalWidth, img.naturalHeight];
+  const w = b[2] - b[0], h = b[3] - b[1], size = sel ? Math.max(w, h) * 2.4 + 24 : Math.max(w, h);
+  const mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, k = view.s;
+  zx.imageSmoothingEnabled = size > 160;
+  zx.drawImage(cv, (mx - size / 2) * k, (my - size / 2) * k, size * k, size * k, 0, 0, 320, 320);
+}
+
+function side() {
+  const e = Q[qi];
+  if (!e || imgIdx < 0) { $('what').innerHTML = ''; $('act').innerHTML = ''; $('boxes').innerHTML = ''; scores(); return; }
+  const im = D.images[imgIdx];
+  let w = '', a = '';
+  if (sel) {
+    const x = boxOf(sel), v = V[key(imgIdx, sel.kind, sel.k)], px = `${Math.round(x.box[2] - x.box[0])}×${Math.round(x.box[3] - x.box[1])} px`;
+    const pill = `<span class="pill" style="background:${COL[x.status]}">${STATUS[x.status]}</span>`;
+    if (sel.kind === 'd') {
+      const lab = x.match != null ? im.gt[x.match] : null;
+      w = `<div class="big">Model says: ${x.cls} <span class="mute num">${Math.round(x.score * 100)}%</span></div><div>${pill} <span class="mute">${px}</span></div>`
+        + (lab ? `<div class="mute">Matched label: ${lab.cls}</div>` : '');
+      $('actTitle').textContent = x.status === 'hit' ? 'Is this box right?' : `Is there a real ${x.cls} here?`;
+      a = btn('ok', 'C', x.status === 'hit' ? 'Yes, correct' : `Yes, a real ${x.cls} (label missing)`, v)
+        + btn('bad', 'F', `No, there is no ${x.cls} here`, v, 'fp')
+        + btn('dup', 'D', 'Duplicate: another box already covers it', v);
+    } else {
+      w = `<div class="big">Label: ${x.cls}</div><div>${pill} <span class="mute">${px}</span></div>`;
+      if (x.status === 'missed') {
+        $('actTitle').textContent = 'Did the model really miss it?';
+        a = btn('miss', 'M', `Yes, a real ${x.cls} was missed`, v) + btn('bad', 'B', 'No, the label is wrong or unclear', v, 'bad');
+      } else { $('actTitle').textContent = 'Your decision'; a = '<div class="mute">Only missed labels need a decision.</div>'; }
+    }
+    const v2 = V2[key(imgIdx, sel.kind, sel.k)], WORD = { ok:'real object', fp:'false detection', dup:'duplicate', miss:'real miss', bad:'bad label' };
+    if (v2) a += `<div class="mute" style="font-size:13px">${$('who').value === 'you' ? 'Claude' : 'You'} marked this: <b style="color:${v2 === v ? 'var(--ok)' : v ? 'var(--bad)' : 'inherit'}">${WORD[v2]}</b>${v && v2 !== v ? ' (differs)' : ''}</div>`;
+    if (v || undo.length) a += `<div class="row">${v ? `<button onclick="mark(null)">Clear mark <kbd>0</kbd></button>` : ''}${undo.length ? `<button onclick="undoLast()">Undo last <kbd>Z</kbd></button>` : ''}</div>`;
+  } else {
+    $('actTitle').textContent = 'Your decision';
+    a = '<div class="mute">Click a box in the picture, pick one from the list below, or press <kbd>Tab</kbd>.</div>';
+  }
+  w += `<div class="mute" style="font-size:12px;margin-top:4px">Picture ${im.id.split('/').pop().slice(0, 28)} · ${im.w}×${im.h}</div>`;
+  $('what').innerHTML = w; $('act').innerHTML = a;
+  boxList(); scores();
+}
+function btn(cls, k, text, v, val) {
+  val = val || { ok:'ok', dup:'dup', miss:'miss' }[cls];
+  return `<button class="${cls} ${v === val ? 'on' : ''}" onclick="mark('${val}')"><kbd>${k}</kbd>${text}${v === val ? ' ✓' : ''}</button>`;
+}
+function boxList() {
+  const im = D.images[imgIdx], g = $('group').value, rows = [];
+  im.dets.forEach((x, k) => { if ((!g || x.group === g) && x.status !== 'on ignore') rows.push({ kind:'d', k, x, label:`${x.cls} ${Math.round(x.score * 100)}%` }); });
+  im.gt.forEach((x, k) => { if ((!g || x.group === g) && x.status === 'missed') rows.push({ kind:'g', k, x, label:`missed label: ${x.cls}` }); });
+  $('boxes').innerHTML = rows.map((r, n) => {
+    const v = V[key(imgIdx, r.kind, r.k)], on = sel && sel.kind === r.kind && sel.k === r.k;
+    return `<button class="${on ? 'on' : ''}" data-n="${n}"><i class="sw" style="border-color:${COL[r.x.status]}"></i><span style="flex:1">${r.label}</span><span class="mute" style="font-size:12px">${v ? '✓ ' + v : ''}</span></button>`;
+  }).join('') || '<div class="mute">No boxes in this group.</div>';
+  $('boxes').querySelectorAll('button').forEach(b => b.onclick = () => { const r = rows[+b.dataset.n]; sel = { kind:r.kind, k:r.k }; draw(); });
+  boxList.rows = rows;
+}
+
+// ------------------------------------------------------------------------------------------------- marking
+function mark(v) {
+  if (!sel) return;
+  const x = boxOf(sel);
+  if (sel.kind === 'g' && x.status !== 'missed') return;
+  const k = key(imgIdx, sel.kind, sel.k);
+  undo.push({ k, prev:V[k], qi });
+  if (v === null) delete V[k]; else V[k] = v;
+  pending[k] = v === null ? null : v;
+  clearTimeout(saveT); saveT = setTimeout(flush, 300);
+  $('saved').textContent = 'saving…';
+  tabs();
+  if (v !== null && Q[qi].kind !== 'i') {
+    if (qi < Q.length - 1) { qi++; show(); }
+    else { draw(); finished(); }
+  } else draw();
+}
+function undoLast() {
+  const u = undo.pop(); if (!u) return;
+  if (u.prev === undefined) delete V[u.k]; else V[u.k] = u.prev;
+  pending[u.k] = u.prev === undefined ? null : u.prev;
+  clearTimeout(saveT); saveT = setTimeout(flush, 300);
+  qi = u.qi; tabs(); show();
+}
+async function flush() {
+  if (!D || !Object.keys(pending).length) return;
+  const body = pending, name = curName(); pending = {};
+  try {
+    const r = await fetch(`/api/verdicts?name=${encodeURIComponent(name)}&who=${$('who').value}`, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify(body) });
+    $('saved').textContent = r.ok ? 'saved ✓' : 'not saved!';
+  } catch { $('saved').textContent = 'not saved!'; Object.assign(pending, body); }
+}
+function finished() {
+  const left = Q.filter(isTodo).length;
+  $('done').style.display = 'flex'; $('restart').style.display = '';
+  $('doneText').textContent = left ? `End of the list. ${left} still unmarked — press N to go to them.` : 'All boxes in this list are marked. 🎉';
+}
+function isTodo(e) {
+  if (e.kind !== 'i') return !(e.id in V);
+  const im = D.images[e.i], g = $('group').value;           // a picture is to-do while it has an unmarked doubtful box
+  return im.dets.some((x, k) => (x.status === 'false' || x.status === 'duplicate') && (!g || x.group === g) && !(key(e.i, 'd', k) in V))
+      || im.gt.some((x, k) => x.status === 'missed' && (!g || x.group === g) && !(key(e.i, 'g', k) in V));
+}
+function nextTodo() {
+  for (let n = 1; n <= Q.length; n++) { const j = (qi + n) % Q.length; if (isTodo(Q[j])) { qi = j; show(); return; } }
+  finished();
+}
+
+// ------------------------------------------------------------------------------------------------- scores
+function scores() {
+  if (!D) return;
+  const groups = D.groups.length > 1 ? [...D.groups, 'all'] : D.groups, t = {};
+  groups.forEach(g => t[g] = { a:[0, 0, 0], b:[0, 0, 0] });
+  D.images.forEach((im, i) => {
+    im.gt.forEach((x, k) => { if (x.status !== 'missed') return; const v = V[key(i, 'g', k)];
+      for (const g of [x.group, 'all']) if (t[g]) { t[g].a[2]++; if (v !== 'bad') t[g].b[2]++; } });
+    im.dets.forEach((x, k) => { if (x.status === 'on ignore') return; const v = V[key(i, 'd', k)];
+      for (const g of [x.group, 'all']) { if (!t[g]) continue;
+        if (x.status === 'hit') { t[g].a[0]++; if (v === 'fp' || v === 'dup') { t[g].b[1]++; t[g].b[2]++; } else t[g].b[0]++; }
+        else { t[g].a[1]++; if (v === 'ok') t[g].b[0]++; else t[g].b[1]++; } } });
+  });
+  const prf = ([tp, fp, fn]) => { const p = tp / (tp + fp || 1), r = tp / (tp + fn || 1); return [p, r, 2 * p * r / (p + r || 1)]; };
+  const cell = (a, b) => { const d = b - a, f = v => (100 * v).toFixed(1);
+    return Math.abs(d) < 0.0005 ? `<td>${f(a)}</td>` : `<td>${f(a)} → <b class="${d > 0 ? 'up' : 'down'}">${f(b)}</b></td>`; };
+  let h = '<tr><th></th><th>precision</th><th>recall</th><th>F1</th></tr>';
+  for (const g of groups) { const A = prf(t[g].a), B = prf(t[g].b); h += `<tr><td>${g}</td>${cell(A[0], B[0])}${cell(A[1], B[1])}${cell(A[2], B[2])}</tr>`; }
+  $('scores').innerHTML = h;
+}
+
+// ------------------------------------------------------------------------------------------------- input
+cv.addEventListener('click', ev => {
+  const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * img.naturalWidth / r.width, y = (ev.clientY - r.top) * img.naturalHeight / r.height;
+  const im = D.images[imgIdx], g = $('group').value, hits = [];
+  const test = (b, kind, k) => { if (x >= b[0] - 4 && x <= b[2] + 4 && y >= b[1] - 4 && y <= b[3] + 4) hits.push({ kind, k, a:area(b) }); };
+  im.dets.forEach((d, k) => { if ((!g || d.group === g) && d.status !== 'on ignore') test(d.box, 'd', k); });
+  im.gt.forEach((d, k) => { if ((!g || d.group === g) && d.status === 'missed') test(d.box, 'g', k); });
+  if (!hits.length) return;
+  hits.sort((a, b) => a.a - b.a);
+  const cur = hits.findIndex(h => sel && h.kind === sel.kind && h.k === sel.k);   // click again to cycle overlapping boxes
+  const h = hits[(cur + 1) % hits.length];
+  sel = { kind:h.kind, k:h.k }; draw();
+});
+document.addEventListener('keydown', ev => {
+  if ($('help').style.display === 'flex') { if (ev.key === 'Escape' || ev.key === '?' || ev.key === 'Enter') showHelp(false); return; }
+  if (['SELECT', 'INPUT'].includes(ev.target.tagName) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const k = ev.key.toLowerCase(), kind = sel && sel.kind;
+  const act = {
+    arrowright:() => { qi++; show(); }, arrowleft:() => { qi--; show(); }, ' ':() => { qi++; show(); },
+    n:nextTodo, z:undoLast, h:() => { hideOthers = !hideOthers; draw(); }, '?':() => showHelp(true),
+    tab:() => { const rows = boxList.rows || []; if (!rows.length) return; const c = rows.findIndex(r => sel && r.kind === sel.kind && r.k === sel.k);
+                const r = rows[(c + (ev.shiftKey ? rows.length - 1 : 1)) % rows.length]; sel = { kind:r.kind, k:r.k }; draw(); },
+    c:() => kind === 'd' && mark('ok'), f:() => kind === 'd' && mark('fp'), d:() => kind === 'd' && mark('dup'),
+    m:() => kind === 'g' && mark('miss'), b:() => kind === 'g' && mark('bad'), '0':() => mark(null), backspace:() => mark(null),
+  }[k];
+  if (act) { act(); ev.preventDefault(); }
+});
+function showHelp(on) { $('help').style.display = on ? 'flex' : 'none'; }
+
+$('set').onchange = () => { fillModels($('model').value); loadSet($('group').value).then(remember); };
+$('model').onchange = () => loadSet($('group').value).then(remember);
+$('who').onchange = () => loadSet($('group').value).then(remember);
+$('group').onchange = () => { build(true); remember(); };
+$('sort').onchange = () => { build(true); remember(); };
+$('prev').onclick = () => { qi--; show(); };
+$('next').onclick = () => { qi++; show(); };
+$('nextTodo').onclick = nextTodo;
+$('restart').onclick = () => { qi = 0; show(); };
+$('jump').onchange = () => { qi = (+$('jump').value || 1) - 1; show(); $('jump').blur(); };
+$('helpBtn').onclick = () => showHelp(true);
+$('helpClose').onclick = () => showHelp(false);
+$('help').onclick = ev => { if (ev.target.id === 'help') showHelp(false); };
+new ResizeObserver(() => { if (imgIdx >= 0) draw(); }).observe($('stage'));
+window.addEventListener('beforeunload', flush);
+init();
+</script>
+</body>
+</html>
