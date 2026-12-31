@@ -1,0 +1,20 @@
+# One command, from this folder:   docker compose up --build
+# Then open http://localhost:8850   (another port: SENTINEL_PORT=8851 docker compose up)
+services:
+  sentinel:
+    build: .
+    image: sentinel-test-site
+    ports:
+      - "${SENTINEL_PORT:-8850}:8850"
+    volumes:
+      - ${SENTINEL_DATA:-./data}:/app/data                          # clips, rules, alerts, runs (kept between runs)
+      - ./detection/models:/app/detection/models  # model weights (.pt); RF-DETR fetches its own into the cache
+      - sentinel-cache:/cache                     # downloaded weights, so they download once
+      # clips added by path keep their Mac paths: the same folders appear at the same places, read-only
+      - ${SENTINEL_DATA:-./data}:${PWD}/data
+      - ./archive:${PWD}/archive:ro
+      - ${HOME}/Downloads:${HOME}/Downloads:ro
+    restart: "no"
+
+volumes:
+  sentinel-cache:

@@ -63,6 +63,19 @@ cd ~/Sentinel
 PYTHONPATH=. .venv/bin/python eval/bench_inference.py --cpu-check   # timing per rule on this Mac -> eval/bench_results.md
 ```
 
+### With Docker (one command)
+
+```bash
+docker compose up --build        # from this folder; then open http://localhost:8850
+```
+
+- **Kept between runs:** `data/` (clips, rules, alerts) is shared with the container. Weights it downloads (RF-DETR) go in the `sentinel-cache` volume, so they download once.
+- **Model weights:** put the `.pt` files in `detection/models/` (they are not in git). The fire and PPE rules need theirs.
+- **Clips added by path:** files in `~/Downloads` or `archive/` keep working, because those folders appear in the container at the same paths, read-only. Run the command from this folder so the paths line up.
+- **Speed:** detection runs on the CPU inside Docker, so it is slower than the Mac's native GPU path.
+- **Estimate from depth:** answers "not installed" in the container, because Depth Anything 3 needs its own environment. Use the native run for it.
+- **Another port:** `SENTINEL_PORT=8851 docker compose up`. Don't run the native server and the container on the same `data/` at the same time.
+
 ## The test page
 
 1. **Clips**: add a video (upload, or a path on this Mac). The original file is never changed or deleted.

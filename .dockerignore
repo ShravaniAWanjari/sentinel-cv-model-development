@@ -1,0 +1,14 @@
+.git
+.venv*
+**/__pycache__
+.pytest_cache
+data
+archive
+detection/models
+eval/data
+eval/detect_cache
+sandbox
+docs
+*.mp4
+*.jpg
+.DS_Store
