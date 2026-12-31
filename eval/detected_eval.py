@@ -23,6 +23,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from eval.paths import rel, resolve
 from eval.detect_eval import (MODELS, OURS, VEHICLES, coco_set, forklift_set, iou_matrix, mot_frames, prf,
                               run_images)
 
@@ -122,10 +123,10 @@ def evaluate(set_name, model, items, thr):
             elif d['status'] == 'duplicate':
                 tot[d['group']][3] += 1
         if gt_rows or d_out:
-            images.append({'id': str(it['id']), 'path': it['path'], 'gt': gt_rows, 'dets': d_out})
+            images.append({'id': str(it['id']), 'path': rel(it['path']), 'gt': gt_rows, 'dets': d_out})
     for im in images:                                  # image size for the site, read once per path
         if im['path'] not in SIZES:
-            SIZES[im['path']] = cv2.imread(im['path']).shape[:2]
+            SIZES[im['path']] = cv2.imread(str(resolve(im['path']))).shape[:2]
         im['h'], im['w'] = SIZES[im['path']]
     scores = {}
     for g, (f, m, fp, dup) in tot.items():

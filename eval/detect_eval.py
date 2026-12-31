@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CACHE = HERE / 'detect_cache'
 COCO_DIR = HERE / 'data' / 'coco'
-PS = Path(os.environ.get('SENTINEL_DATASETS', Path.home() / 'Documents' / 'port-safety '))   # forklift and MOT17 sets
+from eval.paths import DATASETS as PS          # forklift and MOT17 sets (SENTINEL_DATASETS)
 FORKLIFT_DIR = PS / 'zone-person' / 'data' / 'v41_raw' / 'forklift' / 'data'
 MOT_DIR = PS / 'barge-intrusion' / 'data' / 'raw' / 'MOT17' / 'MOT17-09-FRCNN'
 

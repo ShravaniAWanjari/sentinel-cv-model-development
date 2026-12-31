@@ -9,11 +9,14 @@ Run:  .venv/bin/python eval/review/server.py [--port 8860]   then open http://lo
 import argparse
 import json
 import re
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent.parent))   # run as a script: make eval.paths importable
+from eval.paths import resolve  # noqa: E402
 DATA = HERE / 'data'
 VERDICTS = HERE / 'verdicts'
 POOL = HERE / 'pool'
@@ -84,7 +87,7 @@ class H(BaseHTTPRequestHandler):
                 x = P['items'][int(q.get('n', -1))]
             except (TypeError, ValueError, IndexError):
                 return self.send(404, {'error': 'unknown'})
-            return self.send(200, Path(x['path']).read_bytes(), 'image/jpeg')   # only paths listed in the pool file
+            return self.send(200, resolve(x['path']).read_bytes(), 'image/jpeg')   # only paths listed in the pool file
         if u.path == '/api/list':
             return self.send(200, sorted(p.stem for p in DATA.glob('*.json')))
         if u.path == '/api/data':
@@ -106,7 +109,7 @@ class H(BaseHTTPRequestHandler):
                 im = d['images'][int(q.get('i', -1))]
             except (TypeError, ValueError, IndexError):
                 return self.send(404, {'error': 'unknown'})
-            return self.send(200, Path(im['path']).read_bytes(), 'image/jpeg')   # only paths listed in the data file
+            return self.send(200, resolve(im['path']).read_bytes(), 'image/jpeg')   # only paths listed in the data file
         return self.send(404, {'error': 'not found'})
 
     def do_POST(self):
